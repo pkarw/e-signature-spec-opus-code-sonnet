@@ -170,5 +170,17 @@
   "agreements.notifications.envelopeCompleted.title": "Sobre completado",
   "agreements.notifications.envelopeCompleted.body": "Todos los destinatarios han firmado el documento que envió.",
   "agreements.notifications.recipientDeclined.title": "Destinatario rechazó firmar",
-  "agreements.notifications.recipientDeclined.body": "Un destinatario rechazó firmar un documento que envió."
+  "agreements.notifications.recipientDeclined.body": "Un destinatario rechazó firmar un documento que envió.",
+
+  "agreements.envelopes.detail.certificate.title": "Certificado de finalización",
+  "agreements.envelopes.detail.certificate.ready": "Disponible para descargar.",
+  "agreements.envelopes.detail.certificate.pending": "Se está preparando — vuelva a comprobarlo en breve.",
+  "agreements.envelopes.detail.certificate.download": "Descargar",
+  "agreements.envelopes.detail.certificate.regenerate": "Regenerar",
+  "agreements.envelopes.detail.certificate.regenerateSuccess": "Certificado regenerado.",
+  "agreements.envelopes.detail.certificate.regenerateError": "No se pudo regenerar el certificado.",
+  "agreements.sign.public.certificate.title": "Su certificado",
+  "agreements.sign.public.certificate.ready": "Descargue su certificado de finalización.",
+  "agreements.sign.public.certificate.pending": "Su certificado se está preparando. Vuelva a comprobarlo en breve.",
+  "agreements.sign.public.certificate.download": "Descargar certificado"
 }

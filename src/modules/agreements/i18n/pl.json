@@ -170,5 +170,17 @@
   "agreements.notifications.envelopeCompleted.title": "Koperta zakończona",
   "agreements.notifications.envelopeCompleted.body": "Wszyscy odbiorcy podpisali wysłany przez Ciebie dokument.",
   "agreements.notifications.recipientDeclined.title": "Odbiorca odmówił podpisania",
-  "agreements.notifications.recipientDeclined.body": "Odbiorca odmówił podpisania wysłanego przez Ciebie dokumentu."
+  "agreements.notifications.recipientDeclined.body": "Odbiorca odmówił podpisania wysłanego przez Ciebie dokumentu.",
+
+  "agreements.envelopes.detail.certificate.title": "Certyfikat ukończenia",
+  "agreements.envelopes.detail.certificate.ready": "Dostępny do pobrania.",
+  "agreements.envelopes.detail.certificate.pending": "Jest przygotowywany — sprawdź ponownie wkrótce.",
+  "agreements.envelopes.detail.certificate.download": "Pobierz",
+  "agreements.envelopes.detail.certificate.regenerate": "Wygeneruj ponownie",
+  "agreements.envelopes.detail.certificate.regenerateSuccess": "Certyfikat wygenerowany ponownie.",
+  "agreements.envelopes.detail.certificate.regenerateError": "Nie udało się ponownie wygenerować certyfikatu.",
+  "agreements.sign.public.certificate.title": "Twój certyfikat",
+  "agreements.sign.public.certificate.ready": "Pobierz swój certyfikat ukończenia.",
+  "agreements.sign.public.certificate.pending": "Twój certyfikat jest przygotowywany. Sprawdź ponownie wkrótce.",
+  "agreements.sign.public.certificate.download": "Pobierz certyfikat"
 }

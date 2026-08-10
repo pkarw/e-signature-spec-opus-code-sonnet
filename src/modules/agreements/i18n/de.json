@@ -170,5 +170,17 @@
   "agreements.notifications.envelopeCompleted.title": "Umschlag abgeschlossen",
   "agreements.notifications.envelopeCompleted.body": "Alle Empfänger haben das von Ihnen gesendete Dokument unterschrieben.",
   "agreements.notifications.recipientDeclined.title": "Empfänger hat abgelehnt",
-  "agreements.notifications.recipientDeclined.body": "Ein Empfänger hat die Unterschrift eines von Ihnen gesendeten Dokuments abgelehnt."
+  "agreements.notifications.recipientDeclined.body": "Ein Empfänger hat die Unterschrift eines von Ihnen gesendeten Dokuments abgelehnt.",
+
+  "agreements.envelopes.detail.certificate.title": "Abschlusszertifikat",
+  "agreements.envelopes.detail.certificate.ready": "Zum Download verfügbar.",
+  "agreements.envelopes.detail.certificate.pending": "Wird vorbereitet — bitte in Kürze erneut prüfen.",
+  "agreements.envelopes.detail.certificate.download": "Herunterladen",
+  "agreements.envelopes.detail.certificate.regenerate": "Neu erstellen",
+  "agreements.envelopes.detail.certificate.regenerateSuccess": "Zertifikat neu erstellt.",
+  "agreements.envelopes.detail.certificate.regenerateError": "Zertifikat konnte nicht neu erstellt werden.",
+  "agreements.sign.public.certificate.title": "Ihr Zertifikat",
+  "agreements.sign.public.certificate.ready": "Laden Sie Ihr Abschlusszertifikat herunter.",
+  "agreements.sign.public.certificate.pending": "Ihr Zertifikat wird vorbereitet. Bitte in Kürze erneut prüfen.",
+  "agreements.sign.public.certificate.download": "Zertifikat herunterladen"
 }

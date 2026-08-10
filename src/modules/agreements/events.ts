@@ -11,6 +11,7 @@ const events = [
   { id: 'agreements.recipient.signed', label: 'Agreement Recipient Signed', entity: 'agreement_recipient', category: 'lifecycle' },
   { id: 'agreements.recipient.declined', label: 'Agreement Recipient Declined', entity: 'agreement_recipient', category: 'lifecycle' },
   { id: 'agreements.envelope.completed', label: 'Agreement Envelope Completed', entity: 'agreement_envelope', category: 'lifecycle' },
+  { id: 'agreements.certificate.generated', label: 'Agreement Certificate Generated', entity: 'agreement_signature', category: 'lifecycle' },
 ] as const
 
 export const eventsConfig = createModuleEvents({

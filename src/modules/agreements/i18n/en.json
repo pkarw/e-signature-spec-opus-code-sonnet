@@ -170,5 +170,17 @@
   "agreements.notifications.envelopeCompleted.title": "Envelope completed",
   "agreements.notifications.envelopeCompleted.body": "Every recipient has signed the document you sent.",
   "agreements.notifications.recipientDeclined.title": "Recipient declined",
-  "agreements.notifications.recipientDeclined.body": "A recipient declined to sign a document you sent."
+  "agreements.notifications.recipientDeclined.body": "A recipient declined to sign a document you sent.",
+
+  "agreements.envelopes.detail.certificate.title": "Certificate of Completion",
+  "agreements.envelopes.detail.certificate.ready": "Available for download.",
+  "agreements.envelopes.detail.certificate.pending": "Being prepared — check back shortly.",
+  "agreements.envelopes.detail.certificate.download": "Download",
+  "agreements.envelopes.detail.certificate.regenerate": "Regenerate",
+  "agreements.envelopes.detail.certificate.regenerateSuccess": "Certificate regenerated.",
+  "agreements.envelopes.detail.certificate.regenerateError": "Failed to regenerate the certificate.",
+  "agreements.sign.public.certificate.title": "Your certificate",
+  "agreements.sign.public.certificate.ready": "Download your certificate of completion.",
+  "agreements.sign.public.certificate.pending": "Your certificate is being prepared. Check back shortly.",
+  "agreements.sign.public.certificate.download": "Download certificate"
 }

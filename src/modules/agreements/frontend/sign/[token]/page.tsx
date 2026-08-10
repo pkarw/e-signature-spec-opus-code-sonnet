@@ -114,6 +114,43 @@ const SignatureCanvas = React.forwardRef<HTMLCanvasElement, { onChange: (hasStro
   },
 )
 
+/**
+ * The Certificate of Completion is generated asynchronously (a subscriber
+ * reacting to `agreements.envelope.completed`), so it is usually not ready
+ * the instant a signer lands on this terminal state. A single check on
+ * mount — not a polling loop — decides between showing the download link
+ * and a "still preparing" message; the signer can simply reload later.
+ */
+function CertificateAvailability({ token }: { token: string }) {
+  const t = useT()
+  const [available, setAvailable] = React.useState<boolean | null>(null)
+  const url = `/api/agreements/public/sign/${encodeURIComponent(token)}/certificate`
+
+  React.useEffect(() => {
+    let cancelled = false
+    void apiCall(url).then((call) => { if (!cancelled) setAvailable(call.ok) })
+    return () => { cancelled = true }
+  }, [url])
+
+  if (available === null) return null
+
+  return (
+    <section className="space-y-2 rounded-lg border p-4">
+      <h2 className="text-sm font-semibold">{t('agreements.sign.public.certificate.title', 'Your certificate')}</h2>
+      {available ? (
+        <>
+          <p className="text-sm text-muted-foreground">{t('agreements.sign.public.certificate.ready', 'Download your certificate of completion.')}</p>
+          <Button asChild type="button" variant="outline" size="sm">
+            <a href={url} target="_blank" rel="noreferrer">{t('agreements.sign.public.certificate.download', 'Download certificate')}</a>
+          </Button>
+        </>
+      ) : (
+        <p className="text-sm text-muted-foreground">{t('agreements.sign.public.certificate.pending', 'Your certificate is being prepared. Check back shortly.')}</p>
+      )}
+    </section>
+  )
+}
+
 export default function SignPublicPage({ params }: { params: { token: string } }) {
   const t = useT()
   const token = params?.token
@@ -308,7 +345,7 @@ export default function SignPublicPage({ params }: { params: { token: string } }
 
   if (effectiveStatus === 'signed') {
     return (
-      <main className="mx-auto max-w-3xl p-6">
+      <main className="mx-auto max-w-3xl space-y-6 p-6">
         <EmptyState
           variant="subtle"
           size="lg"
@@ -316,6 +353,7 @@ export default function SignPublicPage({ params }: { params: { token: string } }
           title={t('agreements.sign.public.signed.title', 'You signed this document')}
           description={t('agreements.sign.public.signed.description', 'A copy will be available once every recipient has signed.')}
         />
+        <CertificateAvailability token={token} />
       </main>
     )
   }

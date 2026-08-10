@@ -9,7 +9,7 @@ import { sendEmail } from '@open-mercato/shared/lib/email/send'
 import { toAbsoluteUrl } from '@open-mercato/shared/lib/url'
 import { createLogger } from '@open-mercato/shared/lib/logger'
 import type { EntityManager, FilterQuery } from '@mikro-orm/postgresql'
-import { Agreement, AgreementEnvelope, AgreementRecipient, AgreementAuditEvent } from '../data/entities'
+import { Agreement, AgreementVersion, AgreementEnvelope, AgreementRecipient, AgreementAuditEvent } from '../data/entities'
 import {
   envelopeCreateSchema,
   envelopeSendSchema,
@@ -17,6 +17,7 @@ import {
   envelopeResendSchema,
 } from '../data/validators'
 import { generateSigningToken, hashSigningToken, hashAccessCode } from '../lib/tokens'
+import { computeAgreementContentHash } from '../lib/contentHash'
 import { emitAgreementsEvent } from '../events'
 import { ensureScope, requireActorUserId } from '../lib/scope'
 import { SigningInviteEmail } from '../emails/SigningInviteEmail'
@@ -101,6 +102,31 @@ const createEnvelopeCommand: CommandHandler<Record<string, unknown>, CreateEnvel
     } as FilterQuery<Agreement>)
     if (!agreement) throw new CrudHttpError(404, { error: 'agreements.errors.not_found' })
     if (!agreement.currentVersionId) throw new CrudHttpError(400, { error: 'agreements.errors.version_not_published' })
+
+    const currentVersion = await em.findOne(AgreementVersion, {
+      id: agreement.currentVersionId,
+      tenantId: scope.tenantId,
+      organizationId: scope.organizationId,
+    } as FilterQuery<AgreementVersion>)
+    if (!currentVersion) throw new CrudHttpError(404, { error: 'agreements.errors.not_found' })
+    // Defense in depth against DB-level tampering (outside the app's own
+    // write path — the immutable version has no update command at all):
+    // recompute the hash from the version's own stored fields and refuse
+    // to bind a new envelope to content that no longer matches what was
+    // published. See spec "Risks" -> content hash tamper detection.
+    const recomputedHash = computeAgreementContentHash({
+      title: currentVersion.titleSnapshot,
+      bodyHtml: currentVersion.bodyHtml ?? null,
+      sourcePdfSha256: currentVersion.sourcePdfSha256 ?? null,
+    })
+    if (recomputedHash !== currentVersion.contentHash) {
+      logger.error('Version content hash mismatch — refusing to create envelope', {
+        versionId: currentVersion.id,
+        storedHash: currentVersion.contentHash,
+        recomputedHash,
+      })
+      throw new CrudHttpError(409, { error: 'agreements.errors.content_tampered' })
+    }
 
     const seenEmails = new Set<string>()
     for (const recipient of parsed.recipients) {

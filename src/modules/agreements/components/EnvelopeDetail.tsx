@@ -68,6 +68,42 @@ function ResendButton({ envelopeId, recipientId, onDone }: { envelopeId: string;
   )
 }
 
+function RegenerateCertificateButton({ signatureId, onDone }: { signatureId: string; onDone: () => void }) {
+  const t = useT()
+  const { runMutation } = useGuardedMutation({ contextId: `agreements.certificate.generate:${signatureId}` })
+  const [pending, setPending] = React.useState(false)
+  return (
+    <Button
+      type="button"
+      variant="outline"
+      size="sm"
+      disabled={pending}
+      onClick={async () => {
+        setPending(true)
+        try {
+          await runMutation({
+            operation: () => readApiResultOrThrow(
+              `/api/agreements/signatures/${encodeURIComponent(signatureId)}/certificate`,
+              { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) },
+              { errorMessage: t('agreements.envelopes.detail.certificate.regenerateError') },
+            ),
+            context: { entityId: 'agreements:agreement_certificate', recordId: signatureId },
+          })
+          flash(t('agreements.envelopes.detail.certificate.regenerateSuccess'), 'success')
+          onDone()
+        } catch (err) {
+          const message = err instanceof Error && err.message ? err.message : t('agreements.envelopes.detail.certificate.regenerateError')
+          flash(message, 'error')
+        } finally {
+          setPending(false)
+        }
+      }}
+    >
+      {t('agreements.envelopes.detail.certificate.regenerate')}
+    </Button>
+  )
+}
+
 function VoidDialog({ envelopeId, open, onOpenChange, onVoided }: {
   envelopeId: string
   open: boolean
@@ -193,6 +229,7 @@ export function EnvelopeDetail({ id }: { id: string }) {
 
   const envelope = envelopeQuery.data
   const canVoid = envelope.status !== 'voided' && envelope.status !== 'completed'
+  const certificateAttachmentId = signaturesQuery.data?.items.find((s) => s.certificateAttachmentId)?.certificateAttachmentId ?? null
 
   return (
     <Page>
@@ -246,6 +283,28 @@ export function EnvelopeDetail({ id }: { id: string }) {
           {signaturesQuery.data?.items.length ? (
             <div>
               <SectionHeader title={t('agreements.envelopes.detail.signatures.title')} />
+              <div className="mb-3 flex items-center justify-between rounded-lg border p-4">
+                <div>
+                  <p className="text-sm font-medium">{t('agreements.envelopes.detail.certificate.title')}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {certificateAttachmentId
+                      ? t('agreements.envelopes.detail.certificate.ready')
+                      : t('agreements.envelopes.detail.certificate.pending')}
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  {certificateAttachmentId ? (
+                    <Button asChild type="button" variant="outline" size="sm">
+                      <a href={`/api/agreements/signatures/${encodeURIComponent(signaturesQuery.data.items[0].id)}/certificate`} target="_blank" rel="noreferrer">
+                        {t('agreements.envelopes.detail.certificate.download')}
+                      </a>
+                    </Button>
+                  ) : null}
+                  {envelope.status === 'completed' ? (
+                    <RegenerateCertificateButton signatureId={signaturesQuery.data.items[0].id} onDone={refetchAll} />
+                  ) : null}
+                </div>
+              </div>
               <div className="space-y-3 rounded-lg border p-4">
                 {signaturesQuery.data.items.map((s) => {
                   const recipient = recipientsQuery.data?.items.find((r) => r.id === s.recipientId)
