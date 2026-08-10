@@ -10,6 +10,9 @@ import { resolveTranslations } from '@open-mercato/shared/lib/i18n/server'
 import { sanitizeRichTextHtml } from '@open-mercato/shared/lib/html/sanitizeRichText'
 import { Agreement } from '../data/entities'
 import { agreementCreateSchema, agreementUpdateSchema } from '../data/validators'
+import { ensureScope, requireActorUserId, resolveUndoScope } from '../lib/scope'
+
+export { ensureScope, requireActorUserId, resolveUndoScope } from '../lib/scope'
 
 export const AGREEMENT_ENTITY_ID = 'agreements:agreement' as const
 
@@ -330,26 +333,6 @@ registerCommand(createAgreementCommand)
 registerCommand(updateAgreementCommand)
 registerCommand(deleteAgreementCommand)
 
-export function resolveUndoScope(
-  ctx: CommandRuntimeContext,
-  snapshot?: { tenantId: string | null; organizationId: string | null },
-): { tenantId: string; organizationId: string } {
-  const scope = ensureScope(ctx)
-  const tenantId = snapshot?.tenantId ?? scope.tenantId
-  if (tenantId !== scope.tenantId) {
-    throw new CrudHttpError(403, { error: 'agreements.errors.undo_scope_mismatch' })
-  }
-  let organizationId = scope.organizationId
-  if (snapshot?.organizationId) {
-    const allowed = Array.isArray(ctx.organizationIds) ? ctx.organizationIds : null
-    if (allowed && allowed.length > 0 && !allowed.includes(snapshot.organizationId)) {
-      throw new CrudHttpError(403, { error: 'agreements.errors.undo_scope_forbidden' })
-    }
-    organizationId = snapshot.organizationId
-  }
-  return { tenantId, organizationId }
-}
-
 function serializeAgreement(agreement: Agreement): SerializedAgreement {
   return {
     id: String(agreement.id),
@@ -361,19 +344,4 @@ function serializeAgreement(agreement: Agreement): SerializedAgreement {
     tenantId: agreement.tenantId ? String(agreement.tenantId) : null,
     organizationId: agreement.organizationId ? String(agreement.organizationId) : null,
   }
-}
-
-export function ensureScope(ctx: CommandRuntimeContext): { tenantId: string; organizationId: string } {
-  const tenantId = ctx.auth?.tenantId ?? null
-  if (!tenantId) throw new CrudHttpError(400, { error: 'agreements.errors.tenant_required' })
-  const organizationId = ctx.selectedOrganizationId ?? ctx.auth?.orgId ?? null
-  if (!organizationId) throw new CrudHttpError(400, { error: 'agreements.errors.organization_required' })
-  return { tenantId, organizationId }
-}
-
-export function requireActorUserId(ctx: CommandRuntimeContext): string {
-  const auth = ctx.auth as { sub?: string | null; userId?: string | null } | null
-  const id = auth?.sub || auth?.userId
-  if (!id) throw new CrudHttpError(401, { error: 'agreements.errors.actor_required' })
-  return id
 }

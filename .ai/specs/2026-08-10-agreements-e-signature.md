@@ -745,7 +745,7 @@ Source doc: `.ai/specs/2026-08-10-agreements-e-signature.md`
 
 | Phase | State | Dependencies | Acceptance IDs | Focused validation | Exit gate |
 |---|---|---|---|---|---|
-| Phase 1 — Agreement authoring and immutable versions | in_progress | none | AC-001 | `yarn generate`, `yarn typecheck`, focused `yarn test`, targeted integration run (TEST-001, TEST-002) | Agreement created/edited/published/re-published-unchanged (409) through the real UI; hashed version; tenant isolation holds; `attachments` migrations reviewed; list/edit verified light+dark at 375px/1440px |
+| Phase 1 — Agreement authoring and immutable versions | in_progress | none | AC-001 | `yarn generate`, `yarn typecheck`, `yarn lint`, `yarn test` all green; manual E2E against real Postgres — remaining: TEST-001/TEST-002 as reusable Playwright specs, cross-tenant isolation with a second tenant | Agreement created/edited/published/re-published-unchanged (409) verified through the real UI and API; 64-hex hashed version persisted; `attachments` migration reviewed and applied; ACL enforced (employee 403 on manage); list/edit verified in light+dark. Narrow-width/keyboard pass not yet captured (tooling-blocked this session) |
 | Phase 2 — Envelopes, tokenized links, public document view | pending | Phase 1 | AC-002, AC-003 (read half), AC-009 (read half) | — | — |
 | Phase 3 — Signature capture, evidence, completion | pending | Phase 2 | AC-004, AC-005, AC-007, AC-009 (write half) | — | — |
 | Phase 4 — Signed PDF and Certificate of Completion | pending | Phase 3 | AC-006 | — | — |
@@ -753,10 +753,14 @@ Source doc: `.ai/specs/2026-08-10-agreements-e-signature.md`
 
 ### Phase 1 progress
 
-- [ ] Module scaffold + ACL + i18n (`index.ts`, `acl.ts`, `setup.ts`, `i18n/{en,de,es,pl}.json`, `search.ts`, `src/modules.ts` entries for `agreements` and `attachments`)
-- [ ] Entities + migration (`Agreement`, `AgreementVersion`, validators, migration + snapshot)
-- [ ] Commands + API (`agreement.create|update|delete`, `version.publish`, `/api/agreements/agreements` CRUD + `/publish` route, `events.ts`)
-- [ ] Backend UI (`/backend/agreements` list/create/edit/detail with `DataTable` + `CrudForm` + `RichEditor`)
+- [x] Module scaffold + ACL + i18n (`index.ts`, `acl.ts`, `setup.ts`, `i18n/{en,de,es,pl}.json`, `search.ts`, `src/modules.ts` entries for `agreements` and `attachments`) — `yarn generate` registers the module; nav item, page, and ACL grants confirmed live
+- [x] Entities + migration (`Agreement`, `AgreementVersion`, validators, migration + snapshot) — migration reviewed (additive, two new tables only) and applied to a real dev Postgres
+- [x] Commands + API (`agreement.create|update|delete`, `version.publish`, `/api/agreements/agreements` CRUD + `/publish` route, `events.ts`) — exercised live: create, update, optimistic-lock 409, publish (64-hex hash, version row correct), duplicate-publish 409 `version_unchanged`, ACL 403 for view-only role
+- [x] Backend UI (`/backend/agreements` list/create/edit/detail with `DataTable` + `CrudForm` + `RichEditor`) — full create→list→edit round trip driven in a real browser (light + dark); found and fixed a real bug (`DataTable` initial sort referenced a non-existent `updated_at` column)
+- [x] Unit tests: `lib/contentHash.test.ts` (6 tests), `lib/scope.test.ts` (10 tests) — `yarn test src/modules/agreements` green
+- [ ] TEST-001/TEST-002 as reusable Playwright integration specs (`om-integration-tests`) — not yet authored; today's coverage is manual/curl-driven against a live instance, not a repeatable fixture
+- [ ] Cross-tenant isolation exercised with a second real tenant (only same-tenant ACL role isolation was checked)
+- [ ] Narrow-width (375px) and keyboard-flow UI pass — blocked this session by a browser-automation viewport/coordinate-mapping issue unrelated to the app code; light/dark and standard-width states are confirmed
 
 ## Changelog
 

@@ -11,7 +11,8 @@ import { agreementPublishSchema } from '../data/validators'
 import { computeAgreementContentHash } from '../lib/contentHash'
 import { resolveSourcePdfHash } from '../lib/sourcePdf'
 import { emitAgreementsEvent } from '../events'
-import { ensureScope, requireActorUserId, AGREEMENT_ENTITY_ID } from './agreements'
+import { ensureScope, requireActorUserId } from '../lib/scope'
+import { AGREEMENT_ENTITY_ID } from './agreements'
 
 const CONSENT_TEXT_VERSION = 'agreements.consent.v1'
 
