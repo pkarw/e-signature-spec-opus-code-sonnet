@@ -746,7 +746,7 @@ Source doc: `.ai/specs/2026-08-10-agreements-e-signature.md`
 | Phase | State | Dependencies | Acceptance IDs | Focused validation | Exit gate |
 |---|---|---|---|---|---|
 | Phase 1 — Agreement authoring and immutable versions | in_progress | none | AC-001 | `yarn generate`, `yarn typecheck`, `yarn lint`, `yarn test` all green; manual E2E against real Postgres — remaining: TEST-001/TEST-002 as reusable Playwright specs, cross-tenant isolation with a second tenant | Agreement created/edited/published/re-published-unchanged (409) verified through the real UI and API; 64-hex hashed version persisted; `attachments` migration reviewed and applied; ACL enforced (employee 403 on manage); list/edit verified in light+dark. Narrow-width/keyboard pass not yet captured (tooling-blocked this session) |
-| Phase 2 — Envelopes, tokenized links, public document view | pending | Phase 1 | AC-002, AC-003 (read half), AC-009 (read half) | — | — |
+| Phase 2 — Envelopes, tokenized links, public document view | in_progress | Phase 1 | AC-002, AC-003 (read half), AC-009 (read half) | `yarn generate`, `yarn typecheck`, `yarn lint`, `yarn test` all green; manual E2E against real Postgres — remaining: TEST-009/TEST-010/TEST-012 as reusable Playwright specs | Envelope created with N recipients, raw links returned exactly once; public GET resolves a valid token, decrypts recipient name, sanitizes body, advances `pending→opened` and audits `opened`+`viewed` once (not on repeat views); unknown/malformed/voided tokens return an identical 404; access-code gate enforces a session cookie (401 without one), wrong code and unknown token are indistinguishable (404), rate limiting confirmed on both read and access-code buckets; ACL enforced (`agreements.send`/`.void`/`.signatures.view` 403 for view-only role); send/resend degrade to `send_failed` without failing the request when email delivery fails; full backend UI round trip (compose → one-time link reveal → detail → resend/void) verified in a real browser |
 | Phase 3 — Signature capture, evidence, completion | pending | Phase 2 | AC-004, AC-005, AC-007, AC-009 (write half) | — | — |
 | Phase 4 — Signed PDF and Certificate of Completion | pending | Phase 3 | AC-006 | — | — |
 | Phase 5 — Delivery lifecycle: reminders and expiry | pending | Phase 4 | AC-008 | — | — |
@@ -762,6 +762,20 @@ Source doc: `.ai/specs/2026-08-10-agreements-e-signature.md`
 - [ ] Cross-tenant isolation exercised with a second real tenant (only same-tenant ACL role isolation was checked)
 - [ ] Narrow-width (375px) and keyboard-flow UI pass — blocked this session by a browser-automation viewport/coordinate-mapping issue unrelated to the app code; light/dark and standard-width states are confirmed
 
+### Phase 2 progress
+
+- [x] Entities + migration (`AgreementEnvelope`, `AgreementRecipient`, `AgreementAuditEvent`) + `encryption.ts` (fullName/email/declineReason/ip, `email_hash` sibling) — migration reviewed (additive, three new tables) and applied; `entities seed-encryption` + `auth sync-role-acls` run for the existing tenant
+- [x] Token/session primitives (`lib/tokens.ts`, `lib/signingSession.ts`, `lib/publicToken.ts`, `lib/publicRateLimit.ts`) — Q-012 resolved: `auth/lib/*` token helpers are not an established cross-module import, so this module owns an independent HMAC-based implementation instead
+- [x] Commands (`envelope.create|send|void`, `recipient.resend`) — real undo intentionally omitted (`isUndoable: false`); "send" mints fresh tokens rather than reusing create-time ones (the raw token is never persisted, so there is nothing to reuse) — documented in code
+- [x] Staff API (`/api/agreements/envelopes` list+create, `/[id]/send`, `/[id]/void`, `/[id]/recipients/[id]/resend`, `/api/agreements/recipients`, `/[id]/audit`) — shared `lib/commandRoute.ts` extracted (and the Phase 1 publish route refactored onto it) to keep the guard/dispatch/error-mapping path identical across all custom action routes
+- [x] Public API (`GET /public/sign/[token]`, `POST /access`, `GET /document`) — uniform 404 verified for unknown/malformed/voided/expired-scoped tokens; access-code gate verified (401 no session, 404 wrong code, 200 + signed httpOnly cookie on success, case/whitespace-insensitive); rate limiting verified on both buckets (429 after exhausting the 5/hour access-code budget; read bucket confirmed via a 15-request burst with no false trip)
+- [x] Public frontend page (`/sign/[token]`, read-only per phase scope) — verified end-to-end in a real browser: decrypted recipient name, sanitized body, consent checkbox, access-code screen
+- [x] Backend UI (`EnvelopesSection` on the agreement edit page, envelope compose form, envelope detail with resend/void + audit timeline) — full create → one-time-link-reveal → detail → resend/void round trip driven in a real browser
+- [x] Unit tests: `lib/tokens.test.ts` (14 tests), `lib/signingSession.test.ts` (6 tests) — `yarn test src/modules/agreements` green (34 total)
+- [x] Two real bugs found and fixed during verification: (1) `envelope.id` was referenced while building recipient rows before the envelope had been flushed/assigned an ID — fixed by generating the UUID client-side; (2) the public sign page's data-fetch effect depended on `[load]`, and `load` was recreated whenever `useT()`'s function reference changed, causing the effect to re-fire on nearly every render and burn through the read rate-limit budget — fixed by keying the effect on `[token]` alone
+- [ ] TEST-009/TEST-010/TEST-012 as reusable Playwright integration specs (`om-integration-tests`) — today's hardening evidence is manual/curl-driven against a live instance, not a repeatable fixture
+- [ ] Narrow-width/keyboard-flow UI pass — same tooling limitation as Phase 1
+
 ## Changelog
 
 | Date | Change |
@@ -770,3 +784,4 @@ Source doc: `.ai/specs/2026-08-10-agreements-e-signature.md`
 | 2026-08-10 | Gate resolved by user; full spec authored — architecture, data model, API contracts, security, 15 integration tests, 5 phases, traceability |
 | 2026-08-10 | Review pass: corrected Phase 4 — `pdf-lib` has no HTML layout engine, so rich-text bodies render through a constrained typographic subset; limitation made explicit and raised as Q-013 |
 | 2026-08-10 | Status set to Ready for implementation; Q-009 approved; Phase 1 implementation started via `om-implement-spec` |
+| 2026-08-10 | Phase 2 implemented and manually verified (entities, tokens, commands, staff + public API, public frontend page, backend UI); two real bugs found and fixed during verification (unset `envelope.id` on recipient creation; a redundant-refetch loop on the public sign page that could exhaust its own rate limit) |

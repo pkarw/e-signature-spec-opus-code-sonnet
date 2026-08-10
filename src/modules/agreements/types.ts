@@ -22,3 +22,46 @@ export type AgreementPublishResponse = {
   versionNumber: number
   contentHash: string
 }
+
+export type EnvelopeStatus = 'draft' | 'sent' | 'partially_signed' | 'completed' | 'declined' | 'voided' | 'expired'
+
+export type EnvelopeListItem = {
+  id: string
+  agreementId: string
+  versionId: string
+  subject: string | null
+  status: EnvelopeStatus
+  expiresAt: string | null
+  completedAt: string | null
+  voidedAt: string | null
+  voidReason: string | null
+  updatedAt: string | null
+}
+
+export type RecipientStatus = 'pending' | 'opened' | 'viewed' | 'signed' | 'declined' | 'expired' | 'send_failed'
+
+export type RecipientItem = {
+  id: string
+  fullName: string
+  email: string
+  status: RecipientStatus
+  lastSentAt: string | null
+  reminderCount: number
+  updatedAt: string | null
+}
+
+export type AuditEventItem = {
+  id: string
+  recipientId: string | null
+  eventType: string
+  actorType: string
+  actorRef: string | null
+  ip: string | null
+  occurredAt: string
+}
+
+export type EnvelopeCreateResponse = {
+  envelope: { id: string; agreementId: string; versionId: string; status: string; expiresAt: string | null }
+  recipients: Array<{ id: string; fullName: string; email: string }>
+  signingLinks: Array<{ recipientId: string; url: string }>
+}

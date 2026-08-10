@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation'
 import { CrudForm, type CrudField, type CrudFormGroup } from '@open-mercato/ui/backend/CrudForm'
 import { ErrorMessage, RecordNotFoundState } from '@open-mercato/ui/backend/detail'
 import { AttachmentsSection } from '@open-mercato/ui/backend/detail/AttachmentsSection'
+import { EnvelopesSection } from './EnvelopesSection'
 import { createCrud, fetchCrudList, updateCrud, deleteCrud } from '@open-mercato/ui/backend/utils/crud'
 import { pushWithFlash } from '@open-mercato/ui/backend/utils/flash'
 import { readApiResultOrThrow, withScopedApiRequestHeaders } from '@open-mercato/ui/backend/utils/apiCall'
@@ -252,6 +253,7 @@ export function AgreementEditForm({ id }: { id: string }) {
           description={t('agreements.form.attachments.description')}
         />
       )}
+      {!loading && <EnvelopesSection agreementId={id} />}
     </>
   )
 }
