@@ -109,6 +109,11 @@
   "agreements.envelopes.detail.void.error": "No se pudo anular el sobre.",
   "agreements.envelopes.detail.audit.title": "Registro de auditoría",
   "agreements.envelopes.detail.audit.empty": "Aún no hay actividad.",
+  "agreements.envelopes.detail.signatures.title": "Firmas",
+  "agreements.envelopes.detail.signatures.signedAt": "Firmado el {{date}}",
+
+  "agreements.signatures.method.typed": "Firma escrita",
+  "agreements.signatures.method.drawn": "Firma dibujada",
 
   "agreements.recipients.status.pending": "Pendiente",
   "agreements.recipients.status.opened": "Abierto",
@@ -143,5 +148,27 @@
   "agreements.sign.public.accessCode.submit": "Continuar",
   "agreements.sign.public.greeting": "Hola {{name}} — revise el documento a continuación.",
   "agreements.sign.public.pdfTitle": "Documento del acuerdo",
-  "agreements.sign.public.comingSoon": "La firma se habilitará aquí próximamente."
+  "agreements.sign.public.errors.documentChanged": "Este documento cambió desde que lo abrió. Recargando…",
+  "agreements.sign.public.errors.signFailed": "No pudimos registrar su firma. Inténtelo de nuevo.",
+  "agreements.sign.public.signed.title": "Ha firmado este documento",
+  "agreements.sign.public.signed.description": "Habrá una copia disponible una vez que todos los destinatarios hayan firmado.",
+  "agreements.sign.public.declined.title": "Ha rechazado firmar",
+  "agreements.sign.public.declined.description": "Se ha notificado al remitente.",
+  "agreements.sign.public.signature.title": "Su firma",
+  "agreements.sign.public.signature.methodLabel": "Método de firma",
+  "agreements.sign.public.signature.typed": "Escriba su nombre",
+  "agreements.sign.public.signature.drawn": "Dibuje su firma",
+  "agreements.sign.public.signature.typedPlaceholder": "Su nombre legal completo",
+  "agreements.sign.public.signature.clear": "Borrar",
+  "agreements.sign.public.signature.submit": "Firmar documento",
+  "agreements.sign.public.decline.trigger": "Rechazar firma",
+  "agreements.sign.public.decline.title": "Rechazar firma",
+  "agreements.sign.public.decline.description": "Opcionalmente indique al remitente el motivo. Esto no se puede deshacer.",
+  "agreements.sign.public.decline.placeholder": "Motivo (opcional)",
+  "agreements.sign.public.decline.confirm": "Rechazar firma",
+
+  "agreements.notifications.envelopeCompleted.title": "Sobre completado",
+  "agreements.notifications.envelopeCompleted.body": "Todos los destinatarios han firmado el documento que envió.",
+  "agreements.notifications.recipientDeclined.title": "Destinatario rechazó firmar",
+  "agreements.notifications.recipientDeclined.body": "Un destinatario rechazó firmar un documento que envió."
 }

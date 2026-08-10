@@ -109,6 +109,11 @@
   "agreements.envelopes.detail.void.error": "Failed to void the envelope.",
   "agreements.envelopes.detail.audit.title": "Audit trail",
   "agreements.envelopes.detail.audit.empty": "No activity yet.",
+  "agreements.envelopes.detail.signatures.title": "Signatures",
+  "agreements.envelopes.detail.signatures.signedAt": "Signed {{date}}",
+
+  "agreements.signatures.method.typed": "Typed signature",
+  "agreements.signatures.method.drawn": "Drawn signature",
 
   "agreements.recipients.status.pending": "Pending",
   "agreements.recipients.status.opened": "Opened",
@@ -143,5 +148,27 @@
   "agreements.sign.public.accessCode.submit": "Continue",
   "agreements.sign.public.greeting": "Hello {{name}} — please review the document below.",
   "agreements.sign.public.pdfTitle": "Agreement document",
-  "agreements.sign.public.comingSoon": "Signing will be enabled here soon."
+  "agreements.sign.public.errors.documentChanged": "This document changed since you opened it. Reloading…",
+  "agreements.sign.public.errors.signFailed": "We could not record your signature. Please try again.",
+  "agreements.sign.public.signed.title": "You signed this document",
+  "agreements.sign.public.signed.description": "A copy will be available once every recipient has signed.",
+  "agreements.sign.public.declined.title": "You declined to sign",
+  "agreements.sign.public.declined.description": "The sender has been notified.",
+  "agreements.sign.public.signature.title": "Your signature",
+  "agreements.sign.public.signature.methodLabel": "Signature method",
+  "agreements.sign.public.signature.typed": "Type your name",
+  "agreements.sign.public.signature.drawn": "Draw your signature",
+  "agreements.sign.public.signature.typedPlaceholder": "Your full legal name",
+  "agreements.sign.public.signature.clear": "Clear",
+  "agreements.sign.public.signature.submit": "Sign document",
+  "agreements.sign.public.decline.trigger": "Decline to sign",
+  "agreements.sign.public.decline.title": "Decline to sign",
+  "agreements.sign.public.decline.description": "Optionally tell the sender why. This cannot be undone.",
+  "agreements.sign.public.decline.placeholder": "Reason (optional)",
+  "agreements.sign.public.decline.confirm": "Decline to sign",
+
+  "agreements.notifications.envelopeCompleted.title": "Envelope completed",
+  "agreements.notifications.envelopeCompleted.body": "Every recipient has signed the document you sent.",
+  "agreements.notifications.recipientDeclined.title": "Recipient declined",
+  "agreements.notifications.recipientDeclined.body": "A recipient declined to sign a document you sent."
 }

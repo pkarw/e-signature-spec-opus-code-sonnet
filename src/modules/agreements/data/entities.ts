@@ -1,4 +1,4 @@
-import { Entity, PrimaryKey, Property, Index, Unique } from '@mikro-orm/decorators/legacy'
+import { Entity, PrimaryKey, Property, Index, Unique, Check } from '@mikro-orm/decorators/legacy'
 
 /**
  * Mutable authoring record. Content lives in `AgreementVersion` snapshots —
@@ -289,4 +289,80 @@ export class AgreementAuditEvent {
 
   @Property({ name: 'occurred_at', type: Date, onCreate: () => new Date() })
   occurredAt: Date = new Date()
+}
+
+/**
+ * Append-only signature evidence. `Unique(recipientId)` makes a duplicate
+ * signature impossible even under a race (two near-simultaneous submits for
+ * the same recipient); the `Check` constraint enforces the "consent strictly
+ * before signing" invariant at the database level, not only in application
+ * code. No update or delete command exists for this entity — see
+ * spec "Data Models" -> AgreementSignature and AC-005.
+ */
+@Entity({ tableName: 'agreement_signatures' })
+@Index({
+  name: 'agreement_signatures_tenant_org_envelope_idx',
+  properties: ['tenantId', 'organizationId', 'envelopeId'],
+})
+@Unique({
+  name: 'agreement_signatures_recipient_unique',
+  properties: ['recipientId'],
+})
+@Check({
+  name: 'agreement_signatures_consent_before_signing_chk',
+  expression: '"consented_at" < "signed_at"',
+})
+export class AgreementSignature {
+  @PrimaryKey({ type: 'uuid', defaultRaw: 'gen_random_uuid()' })
+  id!: string
+
+  @Property({ name: 'tenant_id', type: 'uuid' })
+  tenantId!: string
+
+  @Property({ name: 'organization_id', type: 'uuid' })
+  organizationId!: string
+
+  @Property({ name: 'envelope_id', type: 'uuid' })
+  envelopeId!: string
+
+  @Property({ name: 'version_id', type: 'uuid' })
+  versionId!: string
+
+  @Property({ name: 'recipient_id', type: 'uuid' })
+  recipientId!: string
+
+  /** 'typed' | 'drawn' */
+  @Property({ name: 'signature_method', type: 'text' })
+  signatureMethod!: string
+
+  @Property({ name: 'typed_name', type: 'text', nullable: true })
+  typedName?: string | null
+
+  @Property({ name: 'signature_image_attachment_id', type: 'uuid', nullable: true })
+  signatureImageAttachmentId?: string | null
+
+  /** Must equal `version.content_hash` at signing time — the echo the signer's browser confirmed. */
+  @Property({ name: 'signed_document_hash', type: 'text' })
+  signedDocumentHash!: string
+
+  @Property({ name: 'consent_text_version', type: 'text' })
+  consentTextVersion!: string
+
+  @Property({ name: 'consented_at', type: Date })
+  consentedAt!: Date
+
+  @Property({ name: 'signed_at', type: Date })
+  signedAt!: Date
+
+  @Property({ name: 'signer_ip', type: 'text' })
+  signerIp!: string
+
+  @Property({ name: 'signer_user_agent', type: 'text' })
+  signerUserAgent!: string
+
+  @Property({ name: 'certificate_attachment_id', type: 'uuid', nullable: true })
+  certificateAttachmentId?: string | null
+
+  @Property({ name: 'created_at', type: Date, onCreate: () => new Date() })
+  createdAt: Date = new Date()
 }

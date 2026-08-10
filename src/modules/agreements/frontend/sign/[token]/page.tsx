@@ -4,12 +4,20 @@ import * as React from 'react'
 import { apiCall, apiCallOrThrow } from '@open-mercato/ui/backend/utils/apiCall'
 import { Button } from '@open-mercato/ui/primitives/button'
 import { Input } from '@open-mercato/ui/primitives/input'
+import { Textarea } from '@open-mercato/ui/primitives/textarea'
 import { Checkbox } from '@open-mercato/ui/primitives/checkbox'
 import { Spinner } from '@open-mercato/ui/primitives/spinner'
 import { EmptyState } from '@open-mercato/ui/primitives/empty-state'
-import { SearchX, Lock } from 'lucide-react'
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@open-mercato/ui/primitives/tabs'
+import {
+  Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter,
+} from '@open-mercato/ui/primitives/dialog'
+import { SearchX, Lock, CheckCircle2, XCircle } from 'lucide-react'
 import { useT } from '@open-mercato/shared/lib/i18n/context'
 import { createLogger } from '@open-mercato/shared/lib/logger'
+
+const CANVAS_WIDTH = 600
+const CANVAS_HEIGHT = 200
 
 const logger = createLogger('agreements')
 
@@ -33,6 +41,79 @@ type LoadState =
   | { kind: 'error'; message: string }
   | { kind: 'ready'; data: PublicSignResponse }
 
+/**
+ * Bare `<canvas>` drawing surface — no design-system primitive exists for
+ * freehand signature capture. Pointer Events unify mouse/touch/pen so this
+ * works without separate handlers per input type. `canvasRef` is exposed to
+ * the parent so it can read back `toDataURL()` on submit.
+ */
+const SignatureCanvas = React.forwardRef<HTMLCanvasElement, { onChange: (hasStrokes: boolean) => void; clearSignal: number }>(
+  function SignatureCanvas({ onChange, clearSignal }, forwardedRef) {
+  const canvasRef = React.useRef<HTMLCanvasElement | null>(null)
+  const setRefs = React.useCallback((el: HTMLCanvasElement | null) => {
+    canvasRef.current = el
+    if (typeof forwardedRef === 'function') forwardedRef(el)
+    else if (forwardedRef) forwardedRef.current = el
+  }, [forwardedRef])
+  const drawingRef = React.useRef(false)
+  const hasStrokesRef = React.useRef(false)
+
+  const pointFromEvent = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const canvas = canvasRef.current
+    if (!canvas) return null
+    const rect = canvas.getBoundingClientRect()
+    return {
+      x: ((e.clientX - rect.left) / rect.width) * CANVAS_WIDTH,
+      y: ((e.clientY - rect.top) / rect.height) * CANVAS_HEIGHT,
+    }
+  }
+
+  React.useEffect(() => {
+    const canvas = canvasRef.current
+    const ctx = canvas?.getContext('2d')
+    if (!canvas || !ctx) return
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    hasStrokesRef.current = false
+  }, [clearSignal])
+
+  return (
+    <canvas
+      ref={setRefs}
+      width={CANVAS_WIDTH}
+      height={CANVAS_HEIGHT}
+      className="w-full touch-none rounded border bg-white"
+      onPointerDown={(e) => {
+        const ctx = canvasRef.current?.getContext('2d')
+        const point = pointFromEvent(e)
+        if (!ctx || !point) return
+        e.currentTarget.setPointerCapture(e.pointerId)
+        drawingRef.current = true
+        ctx.beginPath()
+        ctx.moveTo(point.x, point.y)
+      }}
+      onPointerMove={(e) => {
+        if (!drawingRef.current) return
+        const ctx = canvasRef.current?.getContext('2d')
+        const point = pointFromEvent(e)
+        if (!ctx || !point) return
+        ctx.strokeStyle = '#111827'
+        ctx.lineWidth = 2
+        ctx.lineCap = 'round'
+        ctx.lineJoin = 'round'
+        ctx.lineTo(point.x, point.y)
+        ctx.stroke()
+        if (!hasStrokesRef.current) {
+          hasStrokesRef.current = true
+          onChange(true)
+        }
+      }}
+      onPointerUp={() => { drawingRef.current = false }}
+      onPointerLeave={() => { drawingRef.current = false }}
+    />
+  )
+  },
+)
+
 export default function SignPublicPage({ params }: { params: { token: string } }) {
   const t = useT()
   const token = params?.token
@@ -41,6 +122,17 @@ export default function SignPublicPage({ params }: { params: { token: string } }
   const [submittingCode, setSubmittingCode] = React.useState(false)
   const [codeError, setCodeError] = React.useState(false)
   const [consentChecked, setConsentChecked] = React.useState(false)
+  const [method, setMethod] = React.useState<'typed' | 'drawn'>('typed')
+  const [typedName, setTypedName] = React.useState('')
+  const [hasDrawnStrokes, setHasDrawnStrokes] = React.useState(false)
+  const [canvasClearSignal, setCanvasClearSignal] = React.useState(0)
+  const canvasElRef = React.useRef<HTMLCanvasElement | null>(null)
+  const [signing, setSigning] = React.useState(false)
+  const [signError, setSignError] = React.useState<string | null>(null)
+  const [declineOpen, setDeclineOpen] = React.useState(false)
+  const [declineReason, setDeclineReason] = React.useState('')
+  const [declining, setDeclining] = React.useState(false)
+  const [terminalStatus, setTerminalStatus] = React.useState<'signed' | 'declined' | null>(null)
 
   const load = React.useCallback(async () => {
     if (!token) return
@@ -88,6 +180,64 @@ export default function SignPublicPage({ params }: { params: { token: string } }
       setSubmittingCode(false)
     }
   }, [token, accessCode, load])
+
+  const handleSign = React.useCallback(async (data: PublicSignResponse) => {
+    if (!token || !consentChecked) return
+    if (method === 'typed' && !typedName.trim()) return
+    if (method === 'drawn' && !hasDrawnStrokes) return
+
+    setSigning(true)
+    setSignError(null)
+    try {
+      const signatureImage = method === 'drawn' && canvasElRef.current
+        ? canvasElRef.current.toDataURL('image/png').replace(/^data:image\/png;base64,/, '')
+        : undefined
+
+      const call = await apiCall(`/api/agreements/public/sign/${encodeURIComponent(token)}/sign`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          consentAccepted: true,
+          consentTextVersion: data.consentTextVersion,
+          method,
+          typedName: method === 'typed' ? typedName.trim() : undefined,
+          signatureImage,
+          renderedContentHash: data.contentHash,
+        }),
+      })
+      if (!call.ok) {
+        const errorKey = (call.result as { error?: string } | null)?.error
+        if (errorKey === 'agreements.errors.document_changed') {
+          setSignError(t('agreements.sign.public.errors.documentChanged', 'This document changed since you opened it. Reloading…'))
+          await load()
+        } else {
+          setSignError(t('agreements.sign.public.errors.signFailed', 'We could not record your signature. Please try again.'))
+        }
+        return
+      }
+      setTerminalStatus('signed')
+    } finally {
+      setSigning(false)
+    }
+  }, [token, consentChecked, method, typedName, hasDrawnStrokes, load, t])
+
+  const handleDecline = React.useCallback(async () => {
+    if (!token) return
+    setDeclining(true)
+    try {
+      const call = await apiCall(`/api/agreements/public/sign/${encodeURIComponent(token)}/decline`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ reason: declineReason.trim() || null }),
+      })
+      if (call.ok) {
+        setTerminalStatus('declined')
+        setDeclineOpen(false)
+      }
+    } finally {
+      setDeclining(false)
+    }
+  }, [token, declineReason])
 
   if (state.kind === 'loading') {
     return (
@@ -154,6 +304,37 @@ export default function SignPublicPage({ params }: { params: { token: string } }
   }
 
   const { data } = state
+  const effectiveStatus = terminalStatus ?? (data.status === 'signed' || data.status === 'declined' ? data.status : null)
+
+  if (effectiveStatus === 'signed') {
+    return (
+      <main className="mx-auto max-w-3xl p-6">
+        <EmptyState
+          variant="subtle"
+          size="lg"
+          icon={<CheckCircle2 className="h-6 w-6 text-status-success-text" aria-hidden />}
+          title={t('agreements.sign.public.signed.title', 'You signed this document')}
+          description={t('agreements.sign.public.signed.description', 'A copy will be available once every recipient has signed.')}
+        />
+      </main>
+    )
+  }
+
+  if (effectiveStatus === 'declined') {
+    return (
+      <main className="mx-auto max-w-3xl p-6">
+        <EmptyState
+          variant="subtle"
+          size="lg"
+          icon={<XCircle className="h-6 w-6 text-status-error-text" aria-hidden />}
+          title={t('agreements.sign.public.declined.title', 'You declined to sign')}
+          description={t('agreements.sign.public.declined.description', 'The sender has been notified.')}
+        />
+      </main>
+    )
+  }
+
+  const canSubmit = consentChecked && (method === 'typed' ? !!typedName.trim() : hasDrawnStrokes)
 
   return (
     <main className="mx-auto max-w-3xl space-y-6 p-6">
@@ -191,11 +372,75 @@ export default function SignPublicPage({ params }: { params: { token: string } }
         </label>
       </section>
 
-      {/* Sign / decline actions ship in Phase 3 (signature capture). This
-          phase delivers the hardened read + consent surface only. */}
-      <p className="text-xs text-muted-foreground">
-        {t('agreements.sign.public.comingSoon', 'Signing will be enabled here soon.')}
-      </p>
+      <section className="space-y-4 rounded-lg border p-4">
+        <h2 className="text-sm font-semibold">{t('agreements.sign.public.signature.title', 'Your signature')}</h2>
+        <Tabs value={method} onValueChange={(v) => setMethod(v as 'typed' | 'drawn')}>
+          <TabsList aria-label={t('agreements.sign.public.signature.methodLabel', 'Signature method')}>
+            <TabsTrigger value="typed">{t('agreements.sign.public.signature.typed', 'Type your name')}</TabsTrigger>
+            <TabsTrigger value="drawn">{t('agreements.sign.public.signature.drawn', 'Draw your signature')}</TabsTrigger>
+          </TabsList>
+          <TabsContent value="typed">
+            <Input
+              value={typedName}
+              onChange={(e) => setTypedName(e.target.value)}
+              placeholder={data.recipientName}
+              aria-label={t('agreements.sign.public.signature.typedPlaceholder', 'Your full legal name')}
+            />
+          </TabsContent>
+          <TabsContent value="drawn">
+            <div className="space-y-2">
+              <SignatureCanvas ref={canvasElRef} onChange={setHasDrawnStrokes} clearSignal={canvasClearSignal} />
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => { setCanvasClearSignal((n) => n + 1); setHasDrawnStrokes(false) }}
+              >
+                {t('agreements.sign.public.signature.clear', 'Clear')}
+              </Button>
+            </div>
+          </TabsContent>
+        </Tabs>
+
+        {signError ? <p className="text-sm text-destructive">{signError}</p> : null}
+
+        <div className="flex flex-wrap items-center gap-3 pt-2">
+          <Button type="button" onClick={() => void handleSign(data)} disabled={!canSubmit || signing}>
+            {signing ? <Spinner className="mr-2 h-4 w-4 animate-spin" /> : null}
+            {t('agreements.sign.public.signature.submit', 'Sign document')}
+          </Button>
+          <Button type="button" variant="outline" onClick={() => setDeclineOpen(true)} disabled={signing}>
+            {t('agreements.sign.public.decline.trigger', 'Decline to sign')}
+          </Button>
+        </div>
+      </section>
+
+      <Dialog open={declineOpen} onOpenChange={setDeclineOpen}>
+        <DialogContent onKeyDown={(e) => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') void handleDecline() }}>
+          <DialogHeader>
+            <DialogTitle>{t('agreements.sign.public.decline.title', 'Decline to sign')}</DialogTitle>
+            <DialogDescription>
+              {t('agreements.sign.public.decline.description', 'Optionally tell the sender why. This cannot be undone.')}
+            </DialogDescription>
+          </DialogHeader>
+          <Textarea
+            value={declineReason}
+            onChange={(e) => setDeclineReason(e.target.value)}
+            placeholder={t('agreements.sign.public.decline.placeholder', 'Reason (optional)')}
+            rows={3}
+            autoFocus
+          />
+          <DialogFooter>
+            <Button type="button" variant="outline" onClick={() => setDeclineOpen(false)} disabled={declining}>
+              {t('agreements.envelopes.compose.cancel', 'Cancel')}
+            </Button>
+            <Button type="button" variant="destructive-solid" disabled={declining} onClick={() => void handleDecline()}>
+              {declining ? <Spinner className="mr-2 h-4 w-4 animate-spin" /> : null}
+              {t('agreements.sign.public.decline.confirm', 'Decline to sign')}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </main>
   )
 }

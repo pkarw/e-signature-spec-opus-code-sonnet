@@ -109,6 +109,11 @@
   "agreements.envelopes.detail.void.error": "Der Umschlag konnte nicht storniert werden.",
   "agreements.envelopes.detail.audit.title": "Prüfprotokoll",
   "agreements.envelopes.detail.audit.empty": "Noch keine Aktivität.",
+  "agreements.envelopes.detail.signatures.title": "Unterschriften",
+  "agreements.envelopes.detail.signatures.signedAt": "Unterschrieben am {{date}}",
+
+  "agreements.signatures.method.typed": "Getippte Unterschrift",
+  "agreements.signatures.method.drawn": "Gezeichnete Unterschrift",
 
   "agreements.recipients.status.pending": "Ausstehend",
   "agreements.recipients.status.opened": "Geöffnet",
@@ -143,5 +148,27 @@
   "agreements.sign.public.accessCode.submit": "Weiter",
   "agreements.sign.public.greeting": "Hallo {{name}} — bitte prüfen Sie das untenstehende Dokument.",
   "agreements.sign.public.pdfTitle": "Vereinbarungsdokument",
-  "agreements.sign.public.comingSoon": "Die Unterschriftsfunktion wird hier bald verfügbar sein."
+  "agreements.sign.public.errors.documentChanged": "Dieses Dokument hat sich geändert, seit Sie es geöffnet haben. Wird neu geladen…",
+  "agreements.sign.public.errors.signFailed": "Ihre Unterschrift konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
+  "agreements.sign.public.signed.title": "Sie haben dieses Dokument unterschrieben",
+  "agreements.sign.public.signed.description": "Eine Kopie steht zur Verfügung, sobald alle Empfänger unterschrieben haben.",
+  "agreements.sign.public.declined.title": "Sie haben die Unterschrift abgelehnt",
+  "agreements.sign.public.declined.description": "Der Absender wurde benachrichtigt.",
+  "agreements.sign.public.signature.title": "Ihre Unterschrift",
+  "agreements.sign.public.signature.methodLabel": "Unterschriftsmethode",
+  "agreements.sign.public.signature.typed": "Namen eingeben",
+  "agreements.sign.public.signature.drawn": "Unterschrift zeichnen",
+  "agreements.sign.public.signature.typedPlaceholder": "Ihr vollständiger rechtlicher Name",
+  "agreements.sign.public.signature.clear": "Löschen",
+  "agreements.sign.public.signature.submit": "Dokument unterschreiben",
+  "agreements.sign.public.decline.trigger": "Unterschrift ablehnen",
+  "agreements.sign.public.decline.title": "Unterschrift ablehnen",
+  "agreements.sign.public.decline.description": "Teilen Sie dem Absender optional den Grund mit. Dies kann nicht rückgängig gemacht werden.",
+  "agreements.sign.public.decline.placeholder": "Grund (optional)",
+  "agreements.sign.public.decline.confirm": "Unterschrift ablehnen",
+
+  "agreements.notifications.envelopeCompleted.title": "Umschlag abgeschlossen",
+  "agreements.notifications.envelopeCompleted.body": "Alle Empfänger haben das von Ihnen gesendete Dokument unterschrieben.",
+  "agreements.notifications.recipientDeclined.title": "Empfänger hat abgelehnt",
+  "agreements.notifications.recipientDeclined.body": "Ein Empfänger hat die Unterschrift eines von Ihnen gesendeten Dokuments abgelehnt."
 }

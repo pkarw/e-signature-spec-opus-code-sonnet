@@ -60,6 +60,34 @@ export type AuditEventItem = {
   occurredAt: string
 }
 
+export type SignatureItem = {
+  id: string
+  recipientId: string
+  signatureMethod: 'typed' | 'drawn'
+  typedName: string | null
+  signatureImageAttachmentId: string | null
+  signedDocumentHash: string
+  consentTextVersion: string
+  consentedAt: string
+  signedAt: string
+  signerIp: string
+  signerUserAgent: string
+  certificateAttachmentId: string | null
+}
+
+export type PublicSigningDocument = {
+  title: string
+  bodyHtml: string | null
+  hasSourcePdf: boolean
+  contentHash: string
+  consentText: string
+  consentTextVersion: string
+  recipientName: string
+  status: string
+  expiresAt: string
+  requiresAccessCode: boolean
+}
+
 export type EnvelopeCreateResponse = {
   envelope: { id: string; agreementId: string; versionId: string; status: string; expiresAt: string | null }
   recipients: Array<{ id: string; fullName: string; email: string }>

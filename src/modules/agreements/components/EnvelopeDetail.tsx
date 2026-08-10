@@ -18,7 +18,7 @@ import { readApiResultOrThrow } from '@open-mercato/ui/backend/utils/apiCall'
 import { useGuardedMutation } from '@open-mercato/ui/backend/injection/useGuardedMutation'
 import { flash } from '@open-mercato/ui/backend/FlashMessages'
 import { useT } from '@open-mercato/shared/lib/i18n/context'
-import type { EnvelopeListItem, EnvelopeStatus, RecipientItem, RecipientStatus, AuditEventItem } from '../types'
+import type { EnvelopeListItem, EnvelopeStatus, RecipientItem, RecipientStatus, AuditEventItem, SignatureItem } from '../types'
 
 const LIST_HREF = '/backend/agreements'
 
@@ -158,9 +158,16 @@ export function EnvelopeDetail({ id }: { id: string }) {
     enabled: !!envelopeQuery.data,
   })
 
+  const signaturesQuery = useQuery({
+    queryKey: ['agreement-envelope-signatures', id],
+    queryFn: async () => readApiResultOrThrow<{ items: SignatureItem[] }>(`/api/agreements/signatures?envelopeId=${encodeURIComponent(id)}`),
+    enabled: !!envelopeQuery.data,
+  })
+
   const refetchAll = React.useCallback(() => {
     queryClient.invalidateQueries({ queryKey: ['agreement-envelope-recipients', id] })
     queryClient.invalidateQueries({ queryKey: ['agreement-envelope-audit', id] })
+    queryClient.invalidateQueries({ queryKey: ['agreement-envelope-signatures', id] })
     queryClient.invalidateQueries({ queryKey: ['agreement-envelope', id] })
   }, [queryClient, id])
 
@@ -235,6 +242,30 @@ export function EnvelopeDetail({ id }: { id: string }) {
               )}
             </div>
           </div>
+
+          {signaturesQuery.data?.items.length ? (
+            <div>
+              <SectionHeader title={t('agreements.envelopes.detail.signatures.title')} />
+              <div className="space-y-3 rounded-lg border p-4">
+                {signaturesQuery.data.items.map((s) => {
+                  const recipient = recipientsQuery.data?.items.find((r) => r.id === s.recipientId)
+                  return (
+                    <div key={s.id} className="space-y-1 border-b pb-3 text-sm last:border-b-0 last:pb-0">
+                      <p className="font-medium">{recipient?.fullName ?? s.recipientId}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {t(`agreements.signatures.method.${s.signatureMethod}`, s.signatureMethod)}
+                        {s.typedName ? ` — "${s.typedName}"` : ''}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {t('agreements.envelopes.detail.signatures.signedAt', { date: new Date(s.signedAt).toLocaleString() })}
+                      </p>
+                      <p className="font-mono text-xs text-muted-foreground">{s.signerIp}</p>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          ) : null}
 
           <div>
             <SectionHeader title={t('agreements.envelopes.detail.audit.title')} />

@@ -72,6 +72,34 @@ export async function dispatchAgreementsCommand<TResult>(
   return result
 }
 
+/**
+ * "Dispatch command -> map errors" path for the module's anonymous public
+ * routes (`/api/agreements/public/sign/[token]/sign|decline`). No staff auth,
+ * no mutation guards — the trust boundary for these routes is the caller
+ * already resolving the token via `resolveRecipientByToken` and building
+ * `input` from that trusted result, not from unauthenticated request auth.
+ */
+export async function dispatchPublicAgreementsCommand<TResult>(
+  req: Request,
+  opts: { commandId: string; input: Record<string, unknown> },
+): Promise<TResult> {
+  const container = await createRequestContainer()
+  const commandBus = container.resolve('commandBus') as CommandBus
+  const ctx: CommandRuntimeContext = {
+    container,
+    auth: null,
+    organizationScope: null,
+    selectedOrganizationId: null,
+    organizationIds: null,
+    request: req,
+  }
+  const { result } = await commandBus.execute<Record<string, unknown>, TResult>(opts.commandId, {
+    input: opts.input,
+    ctx,
+  })
+  return result
+}
+
 export function commandRouteErrorResponse(error: unknown): Response {
   if (error instanceof CrudHttpError) {
     return Response.json(error.body, { status: error.status })

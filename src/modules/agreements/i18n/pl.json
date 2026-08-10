@@ -109,6 +109,11 @@
   "agreements.envelopes.detail.void.error": "Nie udało się unieważnić koperty.",
   "agreements.envelopes.detail.audit.title": "Dziennik zdarzeń",
   "agreements.envelopes.detail.audit.empty": "Brak aktywności.",
+  "agreements.envelopes.detail.signatures.title": "Podpisy",
+  "agreements.envelopes.detail.signatures.signedAt": "Podpisano {{date}}",
+
+  "agreements.signatures.method.typed": "Podpis wpisany",
+  "agreements.signatures.method.drawn": "Podpis odręczny",
 
   "agreements.recipients.status.pending": "Oczekująca",
   "agreements.recipients.status.opened": "Otwarta",
@@ -143,5 +148,27 @@
   "agreements.sign.public.accessCode.submit": "Kontynuuj",
   "agreements.sign.public.greeting": "Witaj {{name}} — zapoznaj się z dokumentem poniżej.",
   "agreements.sign.public.pdfTitle": "Dokument umowy",
-  "agreements.sign.public.comingSoon": "Podpisywanie będzie tutaj wkrótce dostępne."
+  "agreements.sign.public.errors.documentChanged": "Ten dokument zmienił się od czasu otwarcia. Wczytywanie ponownie…",
+  "agreements.sign.public.errors.signFailed": "Nie udało się zapisać podpisu. Spróbuj ponownie.",
+  "agreements.sign.public.signed.title": "Podpisałeś ten dokument",
+  "agreements.sign.public.signed.description": "Kopia będzie dostępna, gdy podpiszą wszyscy odbiorcy.",
+  "agreements.sign.public.declined.title": "Odmówiłeś podpisania",
+  "agreements.sign.public.declined.description": "Nadawca został powiadomiony.",
+  "agreements.sign.public.signature.title": "Twój podpis",
+  "agreements.sign.public.signature.methodLabel": "Metoda podpisu",
+  "agreements.sign.public.signature.typed": "Wpisz swoje imię i nazwisko",
+  "agreements.sign.public.signature.drawn": "Narysuj podpis",
+  "agreements.sign.public.signature.typedPlaceholder": "Twoje pełne imię i nazwisko",
+  "agreements.sign.public.signature.clear": "Wyczyść",
+  "agreements.sign.public.signature.submit": "Podpisz dokument",
+  "agreements.sign.public.decline.trigger": "Odmów podpisania",
+  "agreements.sign.public.decline.title": "Odmów podpisania",
+  "agreements.sign.public.decline.description": "Opcjonalnie podaj nadawcy powód. Tej czynności nie można cofnąć.",
+  "agreements.sign.public.decline.placeholder": "Powód (opcjonalnie)",
+  "agreements.sign.public.decline.confirm": "Odmów podpisania",
+
+  "agreements.notifications.envelopeCompleted.title": "Koperta zakończona",
+  "agreements.notifications.envelopeCompleted.body": "Wszyscy odbiorcy podpisali wysłany przez Ciebie dokument.",
+  "agreements.notifications.recipientDeclined.title": "Odbiorca odmówił podpisania",
+  "agreements.notifications.recipientDeclined.body": "Odbiorca odmówił podpisania wysłanego przez Ciebie dokumentu."
 }

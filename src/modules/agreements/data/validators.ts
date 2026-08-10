@@ -94,10 +94,36 @@ export const envelopeVoidSchema = z.object({
   expected_updated_at: z.string().min(1).optional(),
 })
 
-// --- Public signing surface (Phase 2 read paths; sign/decline land in Phase 3) ---
+// --- Public signing surface ---
 
 export const publicAccessCodeSchema = z.object({
   accessCode: z.string().min(1).max(32),
+})
+
+/**
+ * Body accepted from the anonymous signer for `POST /api/agreements/public/sign/[token]/sign`.
+ * `renderedContentHash` is the hash the signer's browser rendered against — the
+ * route/command compares it to the envelope's version's `contentHash` server-side
+ * and rejects a stale submission with 409 rather than trusting the client's copy.
+ */
+export const publicSignSchema = z.object({
+  consentAccepted: z.literal(true),
+  consentTextVersion: z.string().min(1).max(64),
+  method: z.enum(['typed', 'drawn']),
+  typedName: z.string().min(1).max(200).optional(),
+  /** Required for `method: 'drawn'` only — a typed signature has no image. */
+  signatureImage: z.string().min(1).optional(),
+  renderedContentHash: z.string().min(1).max(128),
+}).refine((v) => v.method !== 'typed' || !!v.typedName?.trim(), {
+  message: 'typedName is required for method "typed"',
+  path: ['typedName'],
+}).refine((v) => v.method !== 'drawn' || !!v.signatureImage, {
+  message: 'signatureImage is required for method "drawn"',
+  path: ['signatureImage'],
+})
+
+export const publicDeclineSchema = z.object({
+  reason: z.string().max(1000).nullable().optional(),
 })
 
 export type EnvelopeCreateInput = z.infer<typeof envelopeCreateSchema>
@@ -106,3 +132,5 @@ export type EnvelopeSendInput = z.infer<typeof envelopeSendSchema>
 export type EnvelopeResendInput = z.infer<typeof envelopeResendSchema>
 export type EnvelopeVoidInput = z.infer<typeof envelopeVoidSchema>
 export type PublicAccessCodeInput = z.infer<typeof publicAccessCodeSchema>
+export type PublicSignInput = z.infer<typeof publicSignSchema>
+export type PublicDeclineInput = z.infer<typeof publicDeclineSchema>

@@ -21,6 +21,13 @@ export const defaultEncryptionMaps: ModuleEncryptionMap[] = [
       { field: 'ip' },
     ],
   },
+  {
+    entityId: 'agreements:agreement_signature',
+    fields: [
+      { field: 'typedName' },
+      { field: 'signerIp' },
+    ],
+  },
 ]
 
 export default defaultEncryptionMaps
