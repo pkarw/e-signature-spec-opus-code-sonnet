@@ -1,0 +1,984 @@
+{
+  "version": 1,
+  "generator": "open-mercato-agentic@0.6.8-canary.320.1.bf889f49e4",
+  "files": [
+    {
+      "path": ".ai/agentic.config.json",
+      "sha256": "ae88031a56de0bf88a4099b657832281b7942ad4b886918372864a4759920032",
+      "source": "generated",
+      "userEditable": true
+    },
+    {
+      "path": ".ai/guides/ai-workflows.md",
+      "sha256": "92236a9312a2dab93af579036e186ef166757687f88abcc34dd9ad14f84b48bf",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/architecture.md",
+      "sha256": "14f0e445c6863580eaa7e73ad136781289a1e265990a8d090e250eab0b38dd42",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/backend-ui.md",
+      "sha256": "ea5141bece1b546a5d8f0d7302ae11c2656e19c6619848a4766cd0ad83213a0a",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/contracts.md",
+      "sha256": "7764012b27a5e154c1814591578e6266f55d03f711809db26fb7014a8f6189d6",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/extensions.md",
+      "sha256": "f19d66ec8ada8afcfedb5e70d74e3ac4ac888a56599e2b467ada6c0c6f87fa7c",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/framework-extension-points.md",
+      "sha256": "af07438fd7c3f01f79f9cb0db4c674de184a08d5cbd73ef2c45c2f7af37d177f",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/integrations.md",
+      "sha256": "5147d0fc75fa5e57353a8ce827eef162fc547667814550bb53adf9b73af0d5fd",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/module-facts.json",
+      "sha256": "d6b63acbc600c00c54b08510707d4e7d9e7bf88c4615657b9e84f064b6e38cca",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/module-system.md",
+      "sha256": "1f2d2e62d31a35e612a052e950d1c64899652b1ff50cbd7cb4cd1f644686581a",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/modules/ai_assistant.md",
+      "sha256": "c5cbef6f587419f7d8a3e46d2de54314d471e86b28c1a2832977250637ebe172",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/modules/api_docs.md",
+      "sha256": "7484fa571e3c3e32910e57dcdb94e0b65e85594b3baf8c7ab70da10ba7a0e790",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/modules/audit_logs.md",
+      "sha256": "bf626010a7bf5b3b1f72eed999a9790ec8f5552b8bade928ff4ed7684daad3d1",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/modules/auth.md",
+      "sha256": "d91c0585f2e2e9d2d6cf203ad44d791097346735a0bd9c9c45f55ef460c974c9",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/modules/communication_channels.md",
+      "sha256": "1c44e14c5e0ed792014a6f69a66256dd7f07b5c0b22b72f09b9f54fad32324ae",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/modules/configs.md",
+      "sha256": "f5fbed5934f2958cfb63f709cd1ee5112f718a9b1900d459b2e196b94d0c5b95",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/modules/currencies.md",
+      "sha256": "cbb465408ebfd8ce3017931116e95ceef9d9fe349d3d247825c7f8ae90e572bf",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/modules/customers.md",
+      "sha256": "d34b9cfe4a680b01589c711c0a8d06f504c5bbee611cc7bac6d02b9175e43439",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/modules/dashboards.md",
+      "sha256": "37b065b29749211a54e5efe7e123065d437fe0df2006640fa427688673fc8c7b",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/modules/dictionaries.md",
+      "sha256": "e568a59500a15589c2c438e3616c9180f954f04d77afecfcefa996823aa42fe0",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/modules/directory.md",
+      "sha256": "69ad63117868923d9009f312880e2ac8ef2c43c8b4848dd3c538c5f9abf055c7",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/modules/entities.md",
+      "sha256": "f160e6ea0c3bd8849cb06c13df25735551cb31e90a3ba93bc2c387c9a43aa146",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/modules/events.md",
+      "sha256": "bcbe7f90faedcbf6e1f0504bf01ea5b2170197d8f973ed6bef05d4c375c26d97",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/modules/feature_toggles.md",
+      "sha256": "77c99331cd48be345de27afa31a2a60b786b3d5df77edef9ff4ae260b3865401",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/modules/notifications.md",
+      "sha256": "45047b8378ce04d521d51df47a25b83749b190c7571965364da23d335ebbda23",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/modules/query_index.md",
+      "sha256": "b90295d292cacfc8ca02ba4ad607c02748735f1a5d882993c874d9ad9e3f5d5a",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/spec-delivery.md",
+      "sha256": "c711942b1361a4675148f0ce2ee216f109fe462111ca6c70880495118e8dc1bc",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/testing-debugging.md",
+      "sha256": "7a10cf7a2d9db7be167b1e0bc7c163b2864f18e9974b4eeb071a6fdbd196f5ba",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/upstream/AGENTS.md",
+      "sha256": "b781066684c8b92ef1e1fc7114252cd29a7a546a70eea6f30ddecf4ad35f578c",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/upstream/BACKWARD_COMPATIBILITY.md",
+      "sha256": "3f11bc8a3a06574a8efd164665f61e44a0655cfae951ffb1cd6e68c295dc393b",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/guides/upstream/manifest.json",
+      "sha256": "269e38457ef425e7e2d61cebf661df0841cfb4ba60dd368ec9bd3b866a440a15",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/harness/cases.json",
+      "sha256": "274c7135c19e2904f0ea5a892a19f3b2b86937ed027b85591122ff6ade9176c8",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/harness/cases.schema.json",
+      "sha256": "bafdb1b67ef82b99f91af02780e1f0ab1633a313d297f55f7e63957805a9a6c6",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/harness/design-system-inventory.json",
+      "sha256": "9d7b98e5dea5e9ae645ca302ad17e1d4907496e503a3b173e6dadd6e20c825e2",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/harness/fixtures/index.json",
+      "sha256": "5110c0ee45437fa4e9120a84d45db9b3ce40f2d4c6de4e936123241692b7d302",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/harness/fixtures/seeds.json",
+      "sha256": "bc5972318dcb8de3a60baadf99368b72fd83af9f5576995957554199d738b4d3",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/harness/generated-code-review-policy.md",
+      "sha256": "83644a7a1c534da5f745cb1fde2624bc012e4e1e7d412642298e08b5e0086000",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/harness/generated-code-review-response.schema.json",
+      "sha256": "498abaab4dc00e9bdd0447e6e2056aefc286b2e4afed361bb5fc1ece83587329",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/harness/generated-code-review-result.schema.json",
+      "sha256": "ff4dde3d0c52fb5e0c10c20970650ee58ca8ffea4e8c5d5482e3fa0a438f949d",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/harness/knowledge-change.schema.json",
+      "sha256": "6c0999536fb829fabbcb6c29696e565755427c8b2e2a3a4ecf8e4e4017c5d0bc",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/harness/README.md",
+      "sha256": "ff775335bdc4086416e90a607b84156ac990b6793aca05aef65dbb64eb42387d",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/harness/release-matrix.json",
+      "sha256": "513efa22a4531c9b8f19814241a930abd30d8087af295025e9bf7544004a9922",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/harness/release-result.schema.json",
+      "sha256": "a4529ff4c36bcd9933e02d9f1222ac1c7a880ac5f4cd31c89884c505d2362e83",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/harness/RELEASE.md",
+      "sha256": "abb477180982d30f7c20ffe5b13a2f169c77c85d0bc641de674e00da0f062576",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/harness/result.schema.json",
+      "sha256": "81091b926a95a3fff1393666f7880501c6c454064d455b2a707b4b25edda624e",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/harness/routing-response.schema.json",
+      "sha256": "fa2619a8478b2842548f68e2ebd8d0fed799247bc6edac5d6e46d189d00dca90",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/harness/source-link-inventory.json",
+      "sha256": "28627725ffc6aa7601a425bc22e044cc830fe1678cc64c377285fe48fb564abb",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/harness/target-validation-result.schema.json",
+      "sha256": "e5ad8911d30fcc653be3f9cc0a7b4f21a68eee6ccde5e899c15d152589975d8e",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/harness/validators.json",
+      "sha256": "4006065f777cea5f550a2ae1e6cd7ffecb4063e311b45a37cc9a85e1ed83dafe",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/harness/writable-ast-oracles.mjs",
+      "sha256": "14c5c1281c20e4b72baca4b14f206be5180a072abf80f82caba21a82af81d2ca",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/harness/writable-behavior-oracles.mjs",
+      "sha256": "7d914919e9dde15c49d997e31f432e4b470f36bb1d2d45076404835353742e31",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/harness/writable-spec-oracles.mjs",
+      "sha256": "9b5db7d04db8dd4f66ca9c767d5719d920b82fdfacc79a748eb2d9b7885c3169",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/lessons.md",
+      "sha256": "bc525258022743fc14fa756798ba709447f218cf8eebd260426565e3fc228382",
+      "source": "generated",
+      "userEditable": true
+    },
+    {
+      "path": ".ai/lessons/_template.md",
+      "sha256": "669ecfdc92fbc312d4d1c2f1399bc271784d6aa7370d5b811400f635d858f389",
+      "source": "generated",
+      "userEditable": true
+    },
+    {
+      "path": ".ai/qa/tests/playwright.config.ts",
+      "sha256": "4c2ff9d819fab31ef69292b78242b4be4d96dc98c161aba6052899709e909304",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/review-checklist.md",
+      "sha256": "fc95a6f7f6415079a62c4c5dd4defb658cbf7072618c20a7364b1559ac53c640",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-auto-continue-pr/SKILL.md",
+      "sha256": "f5c11493debdf44d8915495f3d27f56be7f2508ad76896112375afec322b61b9",
+      "source": "external-override",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-auto-create-pr/SKILL.md",
+      "sha256": "af16090fb3a64c92e14ee882cccf8cbe898f605b9eaba016145090ed79cbcb70",
+      "source": "external-override",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-auto-fix-issue/SKILL.md",
+      "sha256": "a62f43fdf0cb04851a6d6a8f12ff855652e811a09b4d2c9b75288d6b2b8fc7c2",
+      "source": "external-override",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-auto-implement-spec/SKILL.md",
+      "sha256": "b7638ddee94acb2984001472d20f09282cab3156b91af321da3bec53a81d2c86",
+      "source": "external-override",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-auto-review-pr/SKILL.md",
+      "sha256": "98a810453d33d2b0b4b4919ffcf4e8667a8b65b4170f7a7ea8ba8fa739aefbdb",
+      "source": "external-override",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-auto-upgrade-0.4.10-to-0.5.0/SKILL.md",
+      "sha256": "9855b314098503380b147f3c6d00b8ca5a153d8344585b087a521ded6e1a7a58",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-auto-upgrade-0.6.6-to-0.6.7/SKILL.md",
+      "sha256": "d2b74f7e883946e6e23ddc7b170f1f8b143f008dd1aab02294d51eaa2c6e5c1d",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-backend-ui-design/references/crud-surfaces.md",
+      "sha256": "2744ce61649f6eb46774fdc23398b844f467effa5ec076d610f046258003e401",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-backend-ui-design/references/frontend-and-design-system.md",
+      "sha256": "778fee5b6338aafe846f707d901bcbc6c068692a3ff67a50e1f78a4d0dde6230",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-backend-ui-design/references/page-and-navigation.md",
+      "sha256": "8aee5008aa9e44979bc578e6ecd02a04f4462ecdc3331eb7d7af70681b33ed90",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-backend-ui-design/references/quality-states.md",
+      "sha256": "be90ccca7b130681faf060ba9a7230f591986b8286be6242ce5f7ab501c577ab",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-backend-ui-design/SKILL.md",
+      "sha256": "b58596f98536abad3cbe8452c022ea9cffb31a76c3bf2a9bf5804554cb69aa42",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-build-workflow/references/activity-contracts.md",
+      "sha256": "281515d7f3a0392c0458196a700fe8a2268cc2e74aca0c21594efdf81628fc85",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-build-workflow/references/durability-and-progress.md",
+      "sha256": "b7b2f93a6536697929f467f55d61f53589886c9bd965b01fb489128e4cdaa21d",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-build-workflow/references/workflow-design.md",
+      "sha256": "10950cf0d93c7a87d2691168bbb1ebd2468631691b37765398581563325a20ed",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-build-workflow/SKILL.md",
+      "sha256": "1cc3c2d8398a857ec8e79c7a8fc0edf82e76d32c1f45ab42a1e7884bdb6c9715",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-create-ai-agent/references/attachments-and-overrides.md",
+      "sha256": "81d95c402f291a39bb43279dd98e6ec3b9f01c54fa25060f5688b82708039ee0",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-create-ai-agent/references/module-agents-and-tools.md",
+      "sha256": "dab1aee0de68279f94504385f2c75c0fc46002fdb37fe824bc5b5be9b9feaca6",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-create-ai-agent/references/orchestrator-agents.md",
+      "sha256": "78e551e71fb13b7c4537cbc66c5979493d3ba546566649114e96361139d2dfcd",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-create-ai-agent/references/surface-selector.md",
+      "sha256": "6e526da1cb66f7cde36b326d7802a4fb7608e5e96af98016ec35c912fe2c4ba5",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-create-ai-agent/SKILL.md",
+      "sha256": "a95fcfe576c305d7faf02dfa7534cb2340d96b77b14b57210bdc1f2ac9a16b25",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-data-model-design/references/integrity-and-concurrency.md",
+      "sha256": "1585379057b4746b0ffe41b9aa67818cf3a7dfdf87891c4b628a9705d5383dcd",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-data-model-design/references/migration-workflow.md",
+      "sha256": "38020a1a0fb04943ba5c758099345930293bd55add4e7ed8af91941419d17b8e",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-data-model-design/references/schema-design.md",
+      "sha256": "b63260522cfbc01cffd51981b908323f14b6997e3fd881b66d9abf2c69845c64",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-data-model-design/references/sensitive-data.md",
+      "sha256": "0a7a449b83a887ec702e038270bd06417cb0f6241b8a36b15fab2f5c445db2b6",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-data-model-design/SKILL.md",
+      "sha256": "987fb4cf4dfb08c930d100e5a283c06a3c24056e23c02ae5ca6384d7a4464571",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-eject-and-customize/references/decision-and-procedure.md",
+      "sha256": "e4c63d5b8926a1c19f0443908906faa7a043e149e7dad61afa1c35bb551d0e4b",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-eject-and-customize/SKILL.md",
+      "sha256": "bf1c800d47fb785177e0986f6190e5c1aecfc6c4ad7577716ec628b9c32889f3",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-evolve-harness/references/case-template.md",
+      "sha256": "037e41c5915c43caf87ba81ce75ccbd6e9d0aa341cdb4ed6a007eff0de12801b",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-evolve-harness/references/case-workflow.md",
+      "sha256": "ba52ee47e9ebf338a8768cc34063b92ff43efd6e0c046cfba0112f0802369770",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-evolve-harness/references/knowledge-change.md",
+      "sha256": "e9d917a7b570ca038ee4739b845f7779e8ece71eae7f680a8191be4b4e23c3f6",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-evolve-harness/references/owner-selection.md",
+      "sha256": "4b286f5da68470c05b6bda7622d22b870ce2b99df41e90297e2a9ec988d91d1a",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-evolve-harness/SKILL.md",
+      "sha256": "5947c94d2f0e10113d1919b9608d85c56777d83b5c7357f33678860ce9ea72b0",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-framework-context/references/resolver-procedure.md",
+      "sha256": "4b0b17a17ec3f8c7cf02be6d0998218414a355b1ebe712ea39495863875dee9d",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-framework-context/references/skew-and-escalation.md",
+      "sha256": "5f9be7743c9c83c656656fec1d1d8a0b651fdf0a183d2b87dbe8874e17877c87",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-framework-context/SKILL.md",
+      "sha256": "753c89974b709b6324c6dc9b3ab86e8e16343b88c0424e96ea70bb95865ffd3b",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-help/references/delivery-workflows.md",
+      "sha256": "22fe045bc0cdc83f43a98219e01d759b2d155be0da6c5d53c77d3b3775398c80",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-help/references/task-families.md",
+      "sha256": "adc6169034273602c0e90901d41172ce89ac728c0f0db15462a3c7e9c83ad4bf",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-help/SKILL.md",
+      "sha256": "385311abed969d41770051014d139f5bba4842dfc1d6ff4cd217dc42d7eefd39",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-implement-spec/references/phases-and-gates.md",
+      "sha256": "e00e3ae2a6738113ecd8d7a57ba691684e39e38bb3e7342aeb3e913dd2d257d6",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-implement-spec/references/planning-and-progress.md",
+      "sha256": "b32c02c247e62923c26e01ead327b013305ab7aec5858ea7a4a5fe4f6b2546ec",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-implement-spec/references/report-templates.md",
+      "sha256": "169e3a476235a52edb742fb3818f811a49a9cbf01c264f6478d4defd3637bbf2",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-implement-spec/references/spec-resolution.md",
+      "sha256": "eca08e05d45a1e8cc87562094068d3941a98491130542742061ddfd9cfd219e6",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-implement-spec/SKILL.md",
+      "sha256": "010f9a0cc8f3a6ae5ec742d9fcac249748ddfea0d6a0af7a1d5d3f085db0523b",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-integration-builder/references/package-and-activation.md",
+      "sha256": "745bd908b2244c0e2e851d86811ccf367ab75fa2bce61983f90be04964fae751",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-integration-builder/references/provider-families.md",
+      "sha256": "fc12e37a873a60f34c48eacb7162ffa2e5f494241592ff228b94863cbf3aaa70",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-integration-builder/references/security-and-reliability.md",
+      "sha256": "4c50f41908081cd7862d8ccf4eedba2b9b19c846363f25690b5e496ef441d97f",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-integration-builder/references/sync-and-files.md",
+      "sha256": "35901f77bda55ce7762ee1f8364fb47e306c77fdce1a19c976b4b83e26387de5",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-integration-builder/SKILL.md",
+      "sha256": "0d81aab2b2d7f95bd87da51fb82c446cec58caac795662465ef5665b31efa585",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-judge-agent-session/agents/openai.yaml",
+      "sha256": "e2bebe3b4d66f995e431538d09bf1b461cfe10515d431d79dd8503be260631ea",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-judge-agent-session/references/agentic-setup.md",
+      "sha256": "c364dcc8356e1c0429bdf370ea82b1a030d84b652dfc171db8702fb5bc9ba3ac",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-judge-agent-session/references/input-normalization.md",
+      "sha256": "447e2a8735c90031814350924309069fedfa7ec74010ec7853b06300641ff4f8",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-judge-agent-session/references/judge-workflow.md",
+      "sha256": "4d5a385fe4ef4c892d132c980eb2fc3a8a8504256fab01d501059bc431ca5117",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-judge-agent-session/references/report-template.md",
+      "sha256": "94e2752dd2b563f9b8da9ced275cccf7941697f17722d43c9489c367baadd86e",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-judge-agent-session/references/rules.md",
+      "sha256": "73c20592816d112dc1b7deebfbb0c24747ea9749a17e236352183c29d4234ee4",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-judge-agent-session/SKILL.md",
+      "sha256": "cb8110d47d1c97c8d7a7002fa2847dba60635cf17ddb46839720ebb8c02df7b8",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-module-scaffold/references/api-and-domain.md",
+      "sha256": "c24651b57ad1299987a9cc4958bc2ef0d488294e269231d464539743c727f8f0",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-module-scaffold/references/business-one-shot-blueprints.md",
+      "sha256": "095878a60ce58f3d929cc27e46721dfea7a80d8d05bcd5a90a5c64c5e847d693",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-module-scaffold/references/data-and-migrations.md",
+      "sha256": "daf22986638d31a4a1370da0bcbacb9c537bc0aa56c9054c0f57a7e1769cd811",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-module-scaffold/references/discovery-surface-catalog.md",
+      "sha256": "d645c112c6572bc9946a5b45ef1cc1eb43065cd23aa0fdb4dc42cdb674948a56",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-module-scaffold/references/module-surfaces.md",
+      "sha256": "20b2f5f2e4e26d96ba0e1f5dfad1a231cfdc9503022f5c0202010237f892e6a6",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-module-scaffold/references/planning.md",
+      "sha256": "0af48d4aa3dd2f6da91e06bec95a314ea6a39de09446fd6489de0e6252bccd69",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-module-scaffold/references/runtime-cache-and-queues.md",
+      "sha256": "49f2fb5078e33415c4c5b192dfd76936cf5e744fff87b077b4af36cedfe9a1df",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-module-scaffold/references/verification.md",
+      "sha256": "a719691dcf3a5cc2d665047e9fb1175fa7b0fe0258b7018dc01d2301225fed48",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-module-scaffold/SKILL.md",
+      "sha256": "11c40c678093d22ba4fe9c63fb8941a4151074da6619c975871ad646ffada4fb",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-prepare-test-env/SKILL.md",
+      "sha256": "01b76c9def5563e013ad4530036eb622cad4767ec0177686c960a861f58b33a0",
+      "source": "external-override",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-share-this-session/references/agentic-setup.md",
+      "sha256": "54562acc49332143b329cf8cf6bd8993da98052c933f49df0ccf8d4acc777e40",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-share-this-session/references/bundle-preparation.md",
+      "sha256": "41d37c72f0f894cce1a62c8138550649e8266e096cfcbcdb87da3084fa31d37e",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-share-this-session/references/consent-and-review.md",
+      "sha256": "fb19ca5dc92f1b86c8e8fa32348fdf6e2481944aea7ac07926c5e40ebc1e1ca4",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-share-this-session/references/publication.md",
+      "sha256": "7a2528f181e3f000e0fe21648d32144a09fc7d4dff956948f3ad24fbe2f62f7d",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-share-this-session/references/report-templates.md",
+      "sha256": "d25cf7cd05fa3fc4ec27e83efedd4a33fcba071edae03bbeb959fb3c21ee3566",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-share-this-session/references/rules.md",
+      "sha256": "8ce59f171fb26520815fe9185f89657e3626c0f14022312a1f3224e6c39dff63",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-share-this-session/scripts/prepare-share-bundle.mjs",
+      "sha256": "a8abc22b0af87ab9d03bb708a54d176115420e27646b4cba6672481e3d3e0eae",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-share-this-session/SKILL.md",
+      "sha256": "0f9d198042d95dbba92f3282f9c79d364b2beafa379ef8fd8e323390fea68225",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-system-extension/references/extension-branches.md",
+      "sha256": "91e3c0331ae1bc7d4e031e9dd4eebf53b127956d97f26fc3749b4f211d61e162",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-system-extension/references/mechanism-selector.md",
+      "sha256": "6e4d8e741fac3b228bb6f85bd5cdae4459156e3e275492774886a8e69856273f",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-system-extension/references/read-write-roundtrip.md",
+      "sha256": "998e4adc9d0833ea031ffa680d3892cf91756517d0a6c180a19e4de435197556",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-system-extension/references/unified-overrides.md",
+      "sha256": "b7db26446048d2211cbfacd5123d4f72fa84a0476fa9c916302333a17be2b670",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-system-extension/references/verification.md",
+      "sha256": "c20cba7f815fe19055b370aa08813921c11e55df7b042b38d402af4750941da0",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-system-extension/SKILL.md",
+      "sha256": "9ef992e322592da961b7a16abdd36dbd21ebee9d7e7237f21ba7106253bbe70c",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-trim-unused-modules/references/dependency-and-redirect.md",
+      "sha256": "617ba54f1c5947a2cabb433929ef8216532448cbb1afe79121a486fbba83c3e0",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-trim-unused-modules/SKILL.md",
+      "sha256": "ab2eb2e2d7debbe462ec70e39531afc7e6ba822a7afa8f866664be564e18672c",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-troubleshooter/references/diagnosis-map.md",
+      "sha256": "39131c5973da35fa6b981c432e06789dd20c4ca5b78e69d9deb9d3ea78d6a62d",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-troubleshooter/references/regression-oracles.md",
+      "sha256": "db68fa9691e994798aaf2665379a87461c43ffb1ad389b4b5f082af0473d476f",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/om-troubleshooter/SKILL.md",
+      "sha256": "ddbcbd772af523b3c2d0381c743359da9d44647b48ab335666885d7963aa0969",
+      "source": "local-skill",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/tiers.json",
+      "sha256": "e53da8438025e3eb8ce9e6fa9540b050266c9c070cf5bcc69242b9ceae2e2596",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/skills/tiers.schema.json",
+      "sha256": "bac149530967802b053a9a39fb4ae8f6fa1d834d66df40a4eac45040c3e68caf",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/specs/2026-08-06-reference-module-activation.md",
+      "sha256": "1abb42f5b3588ece981717dbbbe8a72c58a43008d077eae2eee11078a66d266a",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/specs/README.md",
+      "sha256": "bab12e2175e2fa7fee941a9e07ad93a9efb8f5e0ce0508a6621c161aea4b5331",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/specs/SPEC-000-template.md",
+      "sha256": "2b78fce91afefd9a365bd112491784a412c114546ba0af307caadbb4dfa2c42c",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".ai/trackers/github.md",
+      "sha256": "8f735331a47ee3b599bc5afee5f51ae69191217d7fe3a4d4ad17f1c2f091059b",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".claude/hooks/entity-migration-check.ts",
+      "sha256": "0d7206bd4c3dcfecd7118e74e2e726faefac91971b4f3c3c43598995894ddfa6",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".claude/settings.json",
+      "sha256": "33159774d0349356ea8911d402075ec7d8b661cbf9f997a446f7699f2641addc",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".codex/mcp.json.example",
+      "sha256": "4e297c2bf85813611234bfb070f4f05c419583ce5ad340cfc48a80437099fcf6",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": ".mcp.json.example",
+      "sha256": "4918f33549acffe688c448ab7c21f10caf0330b8da89d093135a703424b8ee18",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "25aacf62d9f63cc2de4f835996a360672c4f98806d6bab1ed8222cf7ee6a625c",
+      "source": "generated",
+      "userEditable": true
+    },
+    {
+      "path": "CLAUDE.md",
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": "scripts/agent-harness-tool-server.mjs",
+      "sha256": "d1fb0c3681b2ba03e63e7b85ca50120ada1621b5fd6270df82438fa8ccb8a06a",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": "scripts/check-lessons.mjs",
+      "sha256": "d1df6332eb17efc606bc0a718e67acbd70d1b32051efd5e8a99e772476343ab0",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": "scripts/evaluate-agent-harness.mjs",
+      "sha256": "38442231726e120fdce3ed880c261b955b5235cf998c103f7a0a75af895302d1",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": "scripts/execution-sandbox.mjs",
+      "sha256": "c8cda9d2d4e70706e985f422038401da0a34614366d00dffebaa2f423b0d6913",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": "scripts/framework-context.mjs",
+      "sha256": "072521a0a5f86eac57020a963246e9f194c49f5b256627f8d86067675ea14c4c",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": "scripts/install-skills.mjs",
+      "sha256": "9c5430467261231bc2ddb99a896d00924eb373e11d404e1c26a24c2cb30694f5",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": "scripts/install-skills.sh",
+      "sha256": "b63d54666656d9ea80f2528f4363bcdf7ae663d216a54f01583dc27d00f3d378",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": "scripts/prepare-agent-harness-fixture.mjs",
+      "sha256": "691a93c0110d6cacf66ea8a975bc777e05b72224fcdda17fa2330891b303b9e0",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": "scripts/run-agent-harness-release.mjs",
+      "sha256": "27791a9ebdb6a5ab502ed682e48df9a255124749b30948770b71004b17ded1b3",
+      "source": "generated",
+      "userEditable": false
+    },
+    {
+      "path": "scripts/validate-knowledge-change.mjs",
+      "sha256": "5172256a7e529a63da494537d545a6c3e09e8ee0a3ce7acc9b5aa829138971f5",
+      "source": "generated",
+      "userEditable": false
+    }
+  ]
+}

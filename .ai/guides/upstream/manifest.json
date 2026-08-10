@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "generator": "create-mercato-app@0.6.8-canary.320.1.bf889f49e4",
+  "files": {
+    "AGENTS.md": "b781066684c8b92ef1e1fc7114252cd29a7a546a70eea6f30ddecf4ad35f578c",
+    "BACKWARD_COMPATIBILITY.md": "3f11bc8a3a06574a8efd164665f61e44a0655cfae951ffb1cd6e68c295dc393b"
+  }
+}
