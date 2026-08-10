@@ -1,9 +1,9 @@
 # Agreements & E-Signature Module
 
 **Date**: 2026-08-10
-**Status**: Draft — awaiting user approval to implement
+**Status**: Ready for implementation
 
-> Authored through `om-spec-writing` and `.ai/guides/spec-delivery.md`. All eight gate questions (Q-001…Q-008) are resolved; see **Resolved Gate Decisions**. Status moves to `Ready for implementation` on the user's go-ahead.
+> Authored through `om-spec-writing` and `.ai/guides/spec-delivery.md`. All eight gate questions (Q-001…Q-008) are resolved; see **Resolved Gate Decisions**. Q-009…Q-013 remain as phase-scoped dependency/scope approvals — each is confirmed with the user immediately before the phase that needs it, per `## Implementation Status` below.
 
 ## TLDR
 
@@ -733,11 +733,30 @@ All eight gate questions are resolved (see **Resolved Gate Decisions**). Three a
 
 | ID | Question | Owner | Blocking? | Resolution / decision date |
 |---|---|---|---|---|
-| Q-009 | Approve adding `attachments` to `src/modules.ts` and applying its migrations | user | blocks Phase 1 only | pending |
+| Q-009 | Approve adding `attachments` to `src/modules.ts` and applying its migrations | user | blocks Phase 1 only | resolved 2026-08-10 — approved |
 | Q-010 | Approve `pdf-lib` as a new runtime dependency | user | blocks Phase 4 only | pending |
 | Q-011 | Approve adding `queue` + `scheduler` to `src/modules.ts` (reminders and the expiry sweep; read-time expiry enforcement works without them) | user | blocks Phase 5 only | pending |
 | Q-012 | Confirm at Phase 2 whether `generateAuthToken` / `hashAuthToken` / `computeEmailHash` from `@open-mercato/core/modules/auth/lib/*` are supported public imports; if not, wrap `node:crypto` in one app-local helper with the same shape | implementer | blocks Phase 2 only | pending — resolve in-phase, no user input needed |
 | Q-013 | `pdf-lib` cannot render HTML. Is the constrained typographic subset (headings, paragraphs, lists, bold/italic, links) acceptable for rich-text bodies in the signed PDF, or is faithful HTML fidelity required — which would add a headless-browser renderer? | user | blocks Phase 4 only | pending — default is the subset |
+
+## Implementation Status
+
+Source doc: `.ai/specs/2026-08-10-agreements-e-signature.md`
+
+| Phase | State | Dependencies | Acceptance IDs | Focused validation | Exit gate |
+|---|---|---|---|---|---|
+| Phase 1 — Agreement authoring and immutable versions | in_progress | none | AC-001 | `yarn generate`, `yarn typecheck`, focused `yarn test`, targeted integration run (TEST-001, TEST-002) | Agreement created/edited/published/re-published-unchanged (409) through the real UI; hashed version; tenant isolation holds; `attachments` migrations reviewed; list/edit verified light+dark at 375px/1440px |
+| Phase 2 — Envelopes, tokenized links, public document view | pending | Phase 1 | AC-002, AC-003 (read half), AC-009 (read half) | — | — |
+| Phase 3 — Signature capture, evidence, completion | pending | Phase 2 | AC-004, AC-005, AC-007, AC-009 (write half) | — | — |
+| Phase 4 — Signed PDF and Certificate of Completion | pending | Phase 3 | AC-006 | — | — |
+| Phase 5 — Delivery lifecycle: reminders and expiry | pending | Phase 4 | AC-008 | — | — |
+
+### Phase 1 progress
+
+- [ ] Module scaffold + ACL + i18n (`index.ts`, `acl.ts`, `setup.ts`, `i18n/{en,de,es,pl}.json`, `search.ts`, `src/modules.ts` entries for `agreements` and `attachments`)
+- [ ] Entities + migration (`Agreement`, `AgreementVersion`, validators, migration + snapshot)
+- [ ] Commands + API (`agreement.create|update|delete`, `version.publish`, `/api/agreements/agreements` CRUD + `/publish` route, `events.ts`)
+- [ ] Backend UI (`/backend/agreements` list/create/edit/detail with `DataTable` + `CrudForm` + `RichEditor`)
 
 ## Changelog
 
@@ -746,3 +765,4 @@ All eight gate questions are resolved (see **Resolved Gate Decisions**). Three a
 | 2026-08-10 | Initial skeleton; Open Questions gate opened (Q-001…Q-008) |
 | 2026-08-10 | Gate resolved by user; full spec authored — architecture, data model, API contracts, security, 15 integration tests, 5 phases, traceability |
 | 2026-08-10 | Review pass: corrected Phase 4 — `pdf-lib` has no HTML layout engine, so rich-text bodies render through a constrained typographic subset; limitation made explicit and raised as Q-013 |
+| 2026-08-10 | Status set to Ready for implementation; Q-009 approved; Phase 1 implementation started via `om-implement-spec` |
