@@ -10,7 +10,7 @@ Create one auditable support bundle for improving the coding harness: every turn
 ## Arguments
 
 - `{share-name}` (required) — a public, non-personal kebab-case slug, 3–48 characters.
-- `--session <path>` (optional) — native JSON export of the active session. Resolve only from harness-provided metadata; when unavailable, ask the user to export/provide it.
+- `--session <path>` (optional) — native JSON export of the active session. When omitted, resolve automatically from harness-provided metadata (implemented for Claude Code via `CLAUDE_CODE_SESSION_ID`, see `references/bundle-preparation.md`); when the active harness has no resolver yet, ask the user to export/provide it.
 - `--files-manifest <path>` (optional) — newline-delimited paths, relative to `--project-root`, containing only files created or modified during this session.
 - `--project-root <path>` (optional) — root for generated-file paths; defaults to the current repository.
 - `--storage-repo <owner/name>` (optional) — public repository that will hold the temporary branch; default `open-mercato/open-mercato`.
