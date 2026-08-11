@@ -38,6 +38,7 @@
 
 - The sanitizer changes touch every redaction code path in `prepare-share-bundle.mjs`. Mitigated by: an explicit idempotency check (`sanitizeNode(sanitizeNode(x)) === sanitizeNode(x)`) proven against real session data before this plan was written, plus keeping the existing regex *patterns* unchanged — only the replacement strategy (flat marker → content-addressed marker, protected from self-recapture) and the two path-scoped heuristics changed.
 - No existing automated test coverage exists for this script. Phase 3 adds a regression-style verification but the fixes are on a local-only, no-network preparer script with no prior test harness in this repo to extend consistently with the rest of the module's test conventions.
+- **Pre-existing, unrelated gate failure:** `yarn test` fails with `Test Suites: 3 failed, 6 passed` — the three failures are `src/modules/agreements/__integration__/TC-AGREEMENTS-00{1,2,3}.spec.ts`, which are Playwright specs that Jest's default `testMatch` picks up and refuses to run ("Playwright Test needs to be invoked via 'yarn playwright test' and excluded from Jest test runs"). Verified independently by running the identical command against `origin/main` HEAD with none of this branch's changes present — same 3 suites fail for the same reason. This branch touches none of `jest.config.cjs`, `src/modules/agreements/**`, or anything else that could affect this; it is out of this PR's scope (a `jest.config.cjs` `testPathIgnorePatterns` fix belongs to a separate, unrelated PR).
 
 ## Progress
 
@@ -56,5 +57,5 @@
 
 ### Phase 3: Validation
 
-- [ ] 3.1 Run the full validation gate
-- [ ] 3.2 Prove the fix end-to-end against a real session transcript
+- [x] 3.1 Run the full validation gate — `yarn generate` ✅, `yarn typecheck` ✅, `yarn lint` ✅ (0 errors, 8 pre-existing unrelated warnings), `yarn build` ✅, `yarn test` has 3 pre-existing unrelated failures (see Risks)
+- [x] 3.2 Prove the fix end-to-end against a real session transcript — clean `status: "prepared"`, idempotency re-verified directly, zero nested markers
