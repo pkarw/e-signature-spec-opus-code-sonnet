@@ -45,14 +45,14 @@
 
 ### Phase 1: Automatic Claude Code session resolution
 
-- [ ] 1.1 Add `scripts/resolve-harness-session.mjs`
-- [ ] 1.2 Wire it into `references/bundle-preparation.md`, `SKILL.md`, `references/agentic-setup.md`
+- [x] 1.1 Add `scripts/resolve-harness-session.mjs` — 0f8e03d
+- [x] 1.2 Wire it into `references/bundle-preparation.md`, `SKILL.md`, `references/agentic-setup.md` — 0f8e03d
 
 ### Phase 2: Sanitizer correctness fixes
 
-- [ ] 2.1 Fix duplicate-key collisions (content-addressed markers)
-- [ ] 2.2 Fix idempotency/nesting (`withMarkersProtected`)
-- [ ] 2.3 Fix path false positives (scope high-entropy/phone off `generated-file-path`)
+- [x] 2.1 Fix duplicate-key collisions (content-addressed markers) — e90c770
+- [x] 2.2 Fix idempotency/nesting (`withMarkersProtected`) — e90c770
+- [x] 2.3 Fix path false positives (scope high-entropy/phone off `generated-file-path`) — e90c770
 
 ### Phase 3: Validation
 
