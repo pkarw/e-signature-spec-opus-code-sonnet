@@ -67,7 +67,7 @@ async function writeAuditEvent(em: EntityManager, fields: {
   await em.persist(event).flush()
 }
 
-function buildSigningEmailCopy(translate: (key: string, fallback: string) => string, agreementTitle: string) {
+export function buildSigningEmailCopy(translate: (key: string, fallback: string) => string, agreementTitle: string) {
   return {
     preview: translate('agreements.email.invite.preview', 'You have a document to sign'),
     title: translate('agreements.email.invite.title', 'Please review and sign'),

@@ -97,6 +97,7 @@
   "agreements.envelopes.detail.expires": "Wygasa {{date}}",
   "agreements.envelopes.detail.recipients.title": "Odbiorcy",
   "agreements.envelopes.detail.recipients.empty": "Brak odbiorców w tej kopercie.",
+  "agreements.envelopes.detail.recipients.reminded": "Przypomniano {{count}} raz(y)",
   "agreements.envelopes.detail.resend.action": "Wyślij ponownie",
   "agreements.envelopes.detail.resend.success": "Zaproszenie wysłane ponownie.",
   "agreements.envelopes.detail.resend.error": "Nie udało się ponownie wysłać zaproszenia.",
@@ -182,5 +183,8 @@
   "agreements.sign.public.certificate.title": "Twój certyfikat",
   "agreements.sign.public.certificate.ready": "Pobierz swój certyfikat ukończenia.",
   "agreements.sign.public.certificate.pending": "Twój certyfikat jest przygotowywany. Sprawdź ponownie wkrótce.",
-  "agreements.sign.public.certificate.download": "Pobierz certyfikat"
+  "agreements.sign.public.certificate.download": "Pobierz certyfikat",
+
+  "agreements.notifications.envelopeExpired.title": "Koperta wygasła",
+  "agreements.notifications.envelopeExpired.body": "Wysłany przez Ciebie dokument wygasł, zanim wszyscy odbiorcy go podpisali."
 }

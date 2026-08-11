@@ -97,6 +97,7 @@
   "agreements.envelopes.detail.expires": "Vence el {{date}}",
   "agreements.envelopes.detail.recipients.title": "Destinatarios",
   "agreements.envelopes.detail.recipients.empty": "No hay destinatarios en este sobre.",
+  "agreements.envelopes.detail.recipients.reminded": "Recordado {{count}} vez/veces",
   "agreements.envelopes.detail.resend.action": "Reenviar",
   "agreements.envelopes.detail.resend.success": "Invitación reenviada.",
   "agreements.envelopes.detail.resend.error": "No se pudo reenviar la invitación.",
@@ -182,5 +183,8 @@
   "agreements.sign.public.certificate.title": "Su certificado",
   "agreements.sign.public.certificate.ready": "Descargue su certificado de finalización.",
   "agreements.sign.public.certificate.pending": "Su certificado se está preparando. Vuelva a comprobarlo en breve.",
-  "agreements.sign.public.certificate.download": "Descargar certificado"
+  "agreements.sign.public.certificate.download": "Descargar certificado",
+
+  "agreements.notifications.envelopeExpired.title": "Sobre vencido",
+  "agreements.notifications.envelopeExpired.body": "Un documento que envió venció antes de que todos los destinatarios firmaran."
 }

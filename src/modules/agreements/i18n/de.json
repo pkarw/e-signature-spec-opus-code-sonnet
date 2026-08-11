@@ -97,6 +97,7 @@
   "agreements.envelopes.detail.expires": "Läuft ab am {{date}}",
   "agreements.envelopes.detail.recipients.title": "Empfänger",
   "agreements.envelopes.detail.recipients.empty": "Keine Empfänger in diesem Umschlag.",
+  "agreements.envelopes.detail.recipients.reminded": "{{count}} Mal erinnert",
   "agreements.envelopes.detail.resend.action": "Erneut senden",
   "agreements.envelopes.detail.resend.success": "Einladung erneut gesendet.",
   "agreements.envelopes.detail.resend.error": "Die Einladung konnte nicht erneut gesendet werden.",
@@ -182,5 +183,8 @@
   "agreements.sign.public.certificate.title": "Ihr Zertifikat",
   "agreements.sign.public.certificate.ready": "Laden Sie Ihr Abschlusszertifikat herunter.",
   "agreements.sign.public.certificate.pending": "Ihr Zertifikat wird vorbereitet. Bitte in Kürze erneut prüfen.",
-  "agreements.sign.public.certificate.download": "Zertifikat herunterladen"
+  "agreements.sign.public.certificate.download": "Zertifikat herunterladen",
+
+  "agreements.notifications.envelopeExpired.title": "Umschlag abgelaufen",
+  "agreements.notifications.envelopeExpired.body": "Ein von Ihnen gesendetes Dokument ist abgelaufen, bevor alle Empfänger unterschrieben haben."
 }

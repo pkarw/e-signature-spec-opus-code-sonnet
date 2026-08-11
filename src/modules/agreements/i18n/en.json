@@ -97,6 +97,7 @@
   "agreements.envelopes.detail.expires": "Expires {{date}}",
   "agreements.envelopes.detail.recipients.title": "Recipients",
   "agreements.envelopes.detail.recipients.empty": "No recipients on this envelope.",
+  "agreements.envelopes.detail.recipients.reminded": "Reminded {{count}} time(s)",
   "agreements.envelopes.detail.resend.action": "Resend",
   "agreements.envelopes.detail.resend.success": "Invitation resent.",
   "agreements.envelopes.detail.resend.error": "Failed to resend the invitation.",
@@ -182,5 +183,8 @@
   "agreements.sign.public.certificate.title": "Your certificate",
   "agreements.sign.public.certificate.ready": "Download your certificate of completion.",
   "agreements.sign.public.certificate.pending": "Your certificate is being prepared. Check back shortly.",
-  "agreements.sign.public.certificate.download": "Download certificate"
+  "agreements.sign.public.certificate.download": "Download certificate",
+
+  "agreements.notifications.envelopeExpired.title": "Envelope expired",
+  "agreements.notifications.envelopeExpired.body": "A document you sent expired before every recipient signed."
 }

@@ -23,6 +23,17 @@ export const notificationTypes: NotificationTypeDefinition[] = [
       { id: 'dismiss', labelKey: 'notifications.actions.dismiss', variant: 'ghost' },
     ],
   },
+  {
+    type: 'agreements.envelope.expired',
+    module: 'agreements',
+    titleKey: 'agreements.notifications.envelopeExpired.title',
+    bodyKey: 'agreements.notifications.envelopeExpired.body',
+    icon: 'clock-alert',
+    severity: 'warning',
+    actions: [
+      { id: 'dismiss', labelKey: 'notifications.actions.dismiss', variant: 'ghost' },
+    ],
+  },
 ]
 
 export default notificationTypes

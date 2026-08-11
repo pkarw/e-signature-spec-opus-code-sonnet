@@ -264,6 +264,11 @@ export function EnvelopeDetail({ id }: { id: string }) {
                   <div>
                     <p className="text-sm font-medium">{r.fullName}</p>
                     <p className="text-xs text-muted-foreground">{r.email}</p>
+                    {r.reminderCount > 0 ? (
+                      <p className="text-xs text-muted-foreground">
+                        {t('agreements.envelopes.detail.recipients.reminded', { count: r.reminderCount })}
+                      </p>
+                    ) : null}
                   </div>
                   <div className="flex items-center gap-2">
                     <StatusBadge variant={RECIPIENT_STATUS_VARIANT[r.status] ?? 'neutral'} dot>
