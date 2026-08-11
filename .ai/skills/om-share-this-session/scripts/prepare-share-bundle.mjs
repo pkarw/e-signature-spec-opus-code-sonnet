@@ -91,11 +91,34 @@ function countReplacement(state, category) {
   state.redactions[category] += 1
 }
 
+// Every redaction marker this script emits looks like «redacted:label» or
+// «redacted:label:hex12». A pseudonym's hex digest is drawn from the same
+// alphabet as ordinary text/numbers, so a later pattern in the chain (most
+// notably the loose phone-number matcher) can otherwise match *inside* a
+// marker a prior pattern just produced — nesting a second marker around the
+// first, both within one sanitize pass and across a residual-scan re-run.
+// withMarkersProtected() guards against this by never letting `transform`
+// see text inside an existing marker: it splits `value` around markers,
+// runs `transform` only over the non-marker segments, and rejoins verbatim.
+function withMarkersProtected(value, transform) {
+  const markerPattern = /«redacted:[a-z0-9-]+(?::[a-f0-9]{12})?»/g
+  const segments = value.split(markerPattern)
+  const markers = value.match(markerPattern) ?? []
+  const processedSegments = segments.map(transform)
+  let result = processedSegments[0]
+  for (let index = 0; index < markers.length; index += 1) {
+    result += markers[index] + processedSegments[index + 1]
+  }
+  return result
+}
+
 function replaceMatches(value, pattern, replacement, state, category) {
-  return value.replace(pattern, (...match) => {
-    countReplacement(state, category)
-    return typeof replacement === 'function' ? replacement(...match) : replacement
-  })
+  return withMarkersProtected(value, (segment) =>
+    segment.replace(pattern, (...match) => {
+      countReplacement(state, category)
+      return typeof replacement === 'function' ? replacement(...match) : replacement
+    }),
+  )
 }
 
 function shannonEntropy(value) {
@@ -109,13 +132,18 @@ function shannonEntropy(value) {
   return entropy
 }
 
+// Has genuine conditional no-ops (not a marker-boundary concern), so it
+// counts only on an actual redaction rather than on every pattern match —
+// it still routes through withMarkersProtected to stay marker-safe.
 function redactHighEntropy(value, state) {
-  return value.replace(/[A-Za-z0-9+/_=-]{32,}/g, (candidate) => {
-    if (/^[a-f0-9]+$/i.test(candidate) || /^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(candidate)) return candidate
-    if (!/[A-Za-z]/.test(candidate) || !/[0-9]/.test(candidate) || shannonEntropy(candidate) < 4.1) return candidate
-    countReplacement(state, 'secrets')
-    return '«redacted:high-entropy»'
-  })
+  return withMarkersProtected(value, (segment) =>
+    segment.replace(/[A-Za-z0-9+/_=-]{32,}/g, (candidate) => {
+      if (/^[a-f0-9]+$/i.test(candidate) || /^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(candidate)) return candidate
+      if (!/[A-Za-z]/.test(candidate) || !/[0-9]/.test(candidate) || shannonEntropy(candidate) < 4.1) return candidate
+      countReplacement(state, 'secrets')
+      return pseudonym(candidate, 'high-entropy', state.pseudonymSalt)
+    }),
+  )
 }
 
 function sanitizeString(input, key, state) {
@@ -148,32 +176,59 @@ function sanitizeString(input, key, state) {
     value = replaceMatches(value, pattern, '«redacted:custom-literal»', state, 'custom')
   }
 
+  // Every replacement below is content-addressed via pseudonym() rather than
+  // a flat literal marker. Two distinct matches (e.g. two different UUIDs
+  // used as sibling object keys, which is common in tool-call maps) must
+  // never sanitize to the identical string — a flat marker would collide
+  // and trip the duplicate-key guard in sanitizeNode, which correctly
+  // refuses to silently drop data rather than let that happen. A flat
+  // marker is not more private than a salted one-way digest of the same
+  // match, so this closes the collision class at no privacy cost.
   value = replaceMatches(
     value,
     /-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z0-9 ]*PRIVATE KEY-----/g,
-    '«redacted:private-key»',
+    (match) => pseudonym(match, 'private-key', state.pseudonymSalt),
     state,
     'secrets',
   )
-  value = replaceMatches(value, /\b(?:github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,})\b/g, '«redacted:credential»', state, 'secrets')
-  value = replaceMatches(value, /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/g, '«redacted:jwt»', state, 'secrets')
-  value = replaceMatches(value, /\b(Bearer|Basic)\s+[A-Za-z0-9+/_=.-]{8,}\b/gi, (_match, scheme) => `${scheme} «redacted:authorization»`, state, 'secrets')
-  value = replaceMatches(value, /\b(Authorization\s*:\s*)[^\s,;]+/gi, (_match, prefix) => `${prefix}«redacted:authorization»`, state, 'secrets')
-  value = replaceMatches(value, /([a-z][a-z0-9+.-]*:\/\/)[^/\s:@]+:[^/\s@]+@/gi, (_match, prefix) => `${prefix}«redacted:credential»@`, state, 'secrets')
-  value = replaceMatches(value, /\b((?:api[_-]?key|access[_-]?token|refresh[_-]?token|password|passwd|secret|client[_-]?secret)\s*[:=]\s*)[^\s,;"']+/gi, (_match, prefix) => `${prefix}«redacted:secret»`, state, 'secrets')
-  value = redactHighEntropy(value, state)
+  value = replaceMatches(value, /\b(?:github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,})\b/g, (match) => pseudonym(match, 'credential', state.pseudonymSalt), state, 'secrets')
+  value = replaceMatches(value, /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/g, (match) => pseudonym(match, 'jwt', state.pseudonymSalt), state, 'secrets')
+  value = replaceMatches(value, /\b(Bearer|Basic)\s+[A-Za-z0-9+/_=.-]{8,}\b/gi, (match, scheme) => `${scheme} ${pseudonym(match, 'authorization', state.pseudonymSalt)}`, state, 'secrets')
+  value = replaceMatches(value, /\b(Authorization\s*:\s*)[^\s,;]+/gi, (match, prefix) => `${prefix}${pseudonym(match, 'authorization', state.pseudonymSalt)}`, state, 'secrets')
+  value = replaceMatches(value, /([a-z][a-z0-9+.-]*:\/\/)[^/\s:@]+:[^/\s@]+@/gi, (match, prefix) => `${prefix}${pseudonym(match, 'credential', state.pseudonymSalt)}@`, state, 'secrets')
+  value = replaceMatches(value, /\b((?:api[_-]?key|access[_-]?token|refresh[_-]?token|password|passwd|secret|client[_-]?secret)\s*[:=]\s*)[^\s,;"']+/gi, (match, prefix) => `${prefix}${pseudonym(match, 'secret', state.pseudonymSalt)}`, state, 'secrets')
+  // Two generic heuristics below are unsuited to structured file paths and
+  // are scoped away from key === 'generated-file-path':
+  //  - high-entropy: its token-shaped character class includes "/", so a
+  //    multi-segment path (mixed case + digits + dashes) looks exactly like
+  //    a long base64-ish token once the separators are counted in.
+  //  - phone: matches any 9-15 digit run regardless of context, so a
+  //    timestamp-based generated filename (e.g. a migration's
+  //    `Migration20260810133436_agreements.ts`) reads as a phone number.
+  // Known credential *shapes* (AWS/GitHub/Slack keys, JWTs, key=value
+  // secrets, email, IP, UUID, hex-secret, above/below) still apply to
+  // paths — a real embedded identifier there is exactly what this residual
+  // check exists to catch; only these two noisy generic passes are scoped
+  // to prose/content.
+  if (key !== 'generated-file-path') {
+    value = redactHighEntropy(value, state)
+  }
 
-  value = replaceMatches(value, /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, '«redacted:email»', state, 'pii')
-  value = replaceMatches(value, /\b(?:\d{1,3}\.){3}\d{1,3}\b/g, '«redacted:ip»', state, 'pii')
-  value = replaceMatches(value, /\b(?:[A-F0-9]{1,4}:){2,7}[A-F0-9]{1,4}\b/gi, '«redacted:ip»', state, 'pii')
-  value = replaceMatches(value, /\b[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\b/gi, '«redacted:identifier»', state, 'identifiers')
-  value = replaceMatches(value, /\b[0-9a-f]{64,}\b/gi, '«redacted:hex-secret»', state, 'secrets')
-  value = value.replace(/\+?\d[\d ()-]{7,}\d/g, (candidate) => {
-    const digits = candidate.replace(/\D/g, '')
-    if (digits.length < 9 || digits.length > 15) return candidate
-    countReplacement(state, 'pii')
-    return '«redacted:phone»'
-  })
+  value = replaceMatches(value, /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, (match) => pseudonym(match, 'email', state.pseudonymSalt), state, 'pii')
+  value = replaceMatches(value, /\b(?:\d{1,3}\.){3}\d{1,3}\b/g, (match) => pseudonym(match, 'ip', state.pseudonymSalt), state, 'pii')
+  value = replaceMatches(value, /\b(?:[A-F0-9]{1,4}:){2,7}[A-F0-9]{1,4}\b/gi, (match) => pseudonym(match, 'ip', state.pseudonymSalt), state, 'pii')
+  value = replaceMatches(value, /\b[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\b/gi, (match) => pseudonym(match, 'identifier', state.pseudonymSalt), state, 'identifiers')
+  value = replaceMatches(value, /\b[0-9a-f]{64,}\b/gi, (match) => pseudonym(match, 'hex-secret', state.pseudonymSalt), state, 'secrets')
+  if (key !== 'generated-file-path') {
+    value = withMarkersProtected(value, (segment) =>
+      segment.replace(/\+?\d[\d ()-]{7,}\d/g, (candidate) => {
+        const digits = candidate.replace(/\D/g, '')
+        if (digits.length < 9 || digits.length > 15) return candidate
+        countReplacement(state, 'pii')
+        return pseudonym(candidate, 'phone', state.pseudonymSalt)
+      }),
+    )
+  }
 
   return value
 }
@@ -477,10 +532,18 @@ function main() {
   }
 }
 
-try {
-  main()
-} catch (error) {
-  const message = error instanceof Error ? error.message : 'Unknown bundle-preparation failure.'
-  process.stderr.write(`Session share bundle was not prepared: ${message}\n`)
-  process.exitCode = 1
+// Guarded so `node prepare-share-bundle.mjs ...` still runs the CLI exactly
+// as before, while `import { sanitizeNode, withMarkersProtected, pseudonym }
+// from './prepare-share-bundle.mjs'` (used by this script's regression
+// tests) does not trigger main().
+if (import.meta.url === `file://${process.argv[1]}`) {
+  try {
+    main()
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Unknown bundle-preparation failure.'
+    process.stderr.write(`Session share bundle was not prepared: ${message}\n`)
+    process.exitCode = 1
+  }
 }
+
+export { sanitizeNode, sanitizeString, withMarkersProtected, pseudonym, createResidualScanState }

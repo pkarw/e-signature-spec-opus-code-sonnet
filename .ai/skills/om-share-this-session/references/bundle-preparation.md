@@ -4,9 +4,22 @@ Use this procedure in steps 1–2 to prove scope and create a local-only sanitiz
 
 ## Resolve the native session export
 
-- Prefer an explicit `--session` path or a path exposed by the active harness. Do not crawl `~/.claude`, `~/.codex`, browser profiles, or unrelated history.
-- Accept only a parseable native JSON export. A hand-written transcript, summary, screenshot, or copy/paste of selected turns is not complete enough.
-- Confirm the export belongs to this active session using the harness session/thread id when available. Then compare the first recognizable user turn and the latest completed assistant turn with the active conversation. Record only pass/fail and counts; never quote raw turn content into the report.
+Try automatic resolution first, using only harness-provided identifiers — an env var the harness itself sets, never directory crawling or a guessed path.
+
+- **Claude Code**: when `CLAUDE_CODE_SESSION_ID` (or `CLAUDECODE`) is set, run:
+
+  ```bash
+  node <skill-dir>/scripts/resolve-harness-session.mjs \
+    --out <temporary-parent>/session.json \
+    --project-root <project-root>
+  ```
+
+  It derives the transcript path deterministically as `$HOME/.claude/projects/<project-root with / replaced by ->/<CLAUDE_CODE_SESSION_ID>.jsonl` — Claude Code's own on-disk convention — reads that newline-delimited transcript, and converts it into the single-JSON-array export `prepare-share-bundle.mjs` expects. Because the path is derived directly from the *current* session's own id, this step doubles as the session-identity confirmation below, not just a lookup. Any individual embedded payload over the size ceiling (typically an inlined screenshot or long tool output) is replaced in place with an explicit `«size-limited:<bytes>b:<hash>»` marker — the entry and its role/turn position are kept, only the oversized leaf value is shrunk, per the "replace payloads with explicit markers, never silently omit turns" rule. Its stdout summary (`entries`, `userTurns`, `assistantTurns`, first/last recognized role and timestamp, `payloadsSizeLimited`) is what you use for the first/latest-turn comparison below and for the review report — never print raw turn content to satisfy it.
+- **Other harnesses** (e.g. Codex): no automatic resolver is implemented yet — `resolveHarnessSession()` in the script is the extension point. Fall back to an explicit `--session` path or ask the user for a native export; do not guess at an unverified path convention.
+- An explicit `--session` path supplied by the caller always takes precedence over automatic resolution.
+- Do not crawl `~/.claude`, `~/.codex`, browser profiles, or unrelated history — only ever open the one deterministic path derived above, or a path the caller/user explicitly gave you.
+- Accept only a parseable native JSON export (the resolver's `--out` file counts). A hand-written transcript, summary, screenshot, or copy/paste of selected turns is not complete enough.
+- Confirm the export belongs to this active session using the harness session/thread id when available — automatic resolution already does this by construction. Then compare the first recognizable user turn and the latest completed assistant turn with the active conversation (timestamps and role, from the resolver's summary, are sufficient — no need to quote content). Record only pass/fail and counts; never quote raw turn content into the report.
 - The preparer requires at least one recognizable user turn and one assistant turn. Structural success does not prove current-session completeness; the explicit first/latest comparison remains mandatory.
 
 ## Build the generated-files manifest
