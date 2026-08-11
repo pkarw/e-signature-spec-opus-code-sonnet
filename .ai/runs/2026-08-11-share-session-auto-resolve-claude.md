@@ -59,3 +59,8 @@
 
 - [x] 3.1 Run the full validation gate — `yarn generate` ✅, `yarn typecheck` ✅, `yarn lint` ✅ (0 errors, 8 pre-existing unrelated warnings), `yarn build` ✅, `yarn test` has 3 pre-existing unrelated failures (see Risks)
 - [x] 3.2 Prove the fix end-to-end against a real session transcript — clean `status: "prepared"`, idempotency re-verified directly, zero nested markers
+
+### Phase 4: Code review fix + regression tests
+
+- [x] 4.1 `om-code-review` found a fourth real bug: `collectLargeStringLeaves()`'s array branch never set `originalRef`, so `shrinkToFit()` silently skipped every oversized string embedded directly as an array element (a real message/tool-result content shape) instead of shrinking it — fixed by setting `originalRef` consistently in both branches — b5bda50
+- [x] 4.2 Added `node:test` regression coverage for all four fixed bugs across both scripts, guarding `main()` behind an `import.meta.url` check so the CLI entry point is unchanged; every test confirmed to fail pre-fix and pass post-fix — b5bda50

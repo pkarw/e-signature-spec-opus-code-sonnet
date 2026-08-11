@@ -128,7 +128,9 @@ function collectLargeStringLeaves(node, out) {
     node.forEach((item, index) => {
       if (typeof item === 'string') {
         const bytes = Buffer.byteLength(item)
-        if (bytes >= LARGE_STRING_CANDIDATE_BYTES) out.push({ bytes, set: (marker) => { node[index] = marker } })
+        if (bytes >= LARGE_STRING_CANDIDATE_BYTES) {
+          out.push({ bytes, set: (marker) => { node[index] = marker }, originalRef: () => node[index] })
+        }
       } else {
         collectLargeStringLeaves(item, out)
       }
@@ -235,10 +237,17 @@ function main() {
   })}\n`)
 }
 
-try {
-  main()
-} catch (error) {
-  const message = error instanceof Error ? error.message : 'Unknown harness-session resolution failure.'
-  process.stderr.write(`Harness session was not resolved: ${message}\n`)
-  process.exitCode = 1
+// Guarded so `node resolve-harness-session.mjs ...` still runs the CLI
+// exactly as before, while this script's regression tests can import the
+// pure functions below without triggering main().
+if (import.meta.url === `file://${process.argv[1]}`) {
+  try {
+    main()
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Unknown harness-session resolution failure.'
+    process.stderr.write(`Harness session was not resolved: ${message}\n`)
+    process.exitCode = 1
+  }
 }
+
+export { shrinkToFit, collectLargeStringLeaves, resolveClaudeCodeTranscriptPath, parseJsonl, summarize }

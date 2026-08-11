@@ -532,10 +532,18 @@ function main() {
   }
 }
 
-try {
-  main()
-} catch (error) {
-  const message = error instanceof Error ? error.message : 'Unknown bundle-preparation failure.'
-  process.stderr.write(`Session share bundle was not prepared: ${message}\n`)
-  process.exitCode = 1
+// Guarded so `node prepare-share-bundle.mjs ...` still runs the CLI exactly
+// as before, while `import { sanitizeNode, withMarkersProtected, pseudonym }
+// from './prepare-share-bundle.mjs'` (used by this script's regression
+// tests) does not trigger main().
+if (import.meta.url === `file://${process.argv[1]}`) {
+  try {
+    main()
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Unknown bundle-preparation failure.'
+    process.stderr.write(`Session share bundle was not prepared: ${message}\n`)
+    process.exitCode = 1
+  }
 }
+
+export { sanitizeNode, sanitizeString, withMarkersProtected, pseudonym, createResidualScanState }
